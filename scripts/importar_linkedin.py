@@ -152,6 +152,8 @@ def main():
         guardar("formacion", formacion)
         guardar("trayectoria", trayectoria)
         guardar("recomendaciones", recs)
+        import subprocess, sys
+        subprocess.run([sys.executable, str(Path(__file__).with_name("generar_html.py"))], check=True)
 
 
 if __name__ == "__main__":

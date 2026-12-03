@@ -595,3 +595,8 @@ p { margin: 0; }
 .quote figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }
 .edu-new strong::after { content: "Nuevo"; margin-left: 0.5rem; font-size: 0.72rem; font-weight: 600; color: var(--on-signal); background: var(--signal); border-radius: 999px; padding: 0.1rem 0.5rem; vertical-align: 2px; }
+
+/* Versión en texto de la trayectoria (la ven buscadores y lectores sin JavaScript) */
+.tl-static { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.tl-static h3 { font-size: 1rem; margin: .1rem 0; }
+.tl-static .tl-when, .tl-static .tl-place { margin: 0; color: var(--muted, #586679); font-size: .9rem; }
