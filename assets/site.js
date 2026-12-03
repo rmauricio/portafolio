@@ -202,7 +202,7 @@
         { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2012.25, to: 2012.58, title: 'Jefe técnico de drive test, proyecto Benchmarking', place: 'Cochabamba, Santa Cruz, La Paz',
           items: ['Jefe técnico del equipo de drive test y post proceso para el benchmarking 2012 del eje troncal'] },
         { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2012.58, to: 2014.0, title: 'Ingeniero de campo RF y capacitador', place: 'Santa Cruz y Cochabamba',
-          items: ['Drive test para optimización GSM, UMTS/WCDMA, HSDPA y HSDPA+ por encargo de NSN para VIVA', 'Capacitación de nuevo personal en TEMS Investigation'] },
+          items: ['Drive test para optimización GSM, UMTS/WCDMA, HSDPA y HSDPA+ por encargo de NSN para VIVA', 'Capacitador: formé a nuevo personal en el uso de TEMS Investigation para recolección de datos y post proceso'] },
         { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2014.0, to: 2015.5, title: 'RF Drive Test Team Leader nacional', place: '9 ciudades de Bolivia', lead: true,
           items: ['Lideré el equipo nacional de drive test en Cochabamba, La Paz, Santa Cruz, Sucre, Tarija, Oruro, Potosí, Beni y Pando', 'Gestión de contratistas, riesgos, costos y reuniones de seguimiento del proyecto', 'Reportes de optimización GSM, UMTS, HSPA+ multi-carrier y LTE'] },
         { org: 'ENTEL', sub: 'Internet rural', from: 2015.5, to: 2017.0, title: 'Ingeniero de Acceso, red móvil e internet rural', place: 'La Paz', lead: true,
@@ -211,13 +211,13 @@
           items: ['Análisis de la red GSM/UMTS/LTE de Cochabamba y ciudades capitales', 'Detección de interferencias (RTWP), monitoreo de alarmas y KPIs, reclamos corporativos'] },
         { org: 'VIVA', sub: 'Nuevatel PCS', from: 2019.0, to: 2020.25, title: 'Modelador de Datos', place: 'Cochabamba', lead: true,
           items: ['Líder del grupo de modelado de datos y automatización para análisis de red, expansión, mercado y calidad', 'Reportes regulatorios y de capacidad en Tableau; auditoría de parámetros con Tableau Prep'] },
-        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2020.25, to: 2021.17, title: 'Optimizador de Red de Acceso', place: 'Cochabamba',
+        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2020.25, to: 2021.17, title: 'Optimizador de Red de Acceso', place: 'Cochabamba', lead: true,
           items: ['Optimización 2G/3G/LTE FDD-TDD, planes de vecinas, TAC/LAC y licencias RRC', 'Activación y tuning de X2 y ANR; CAPEX/OPEX del área de optimización'] },
-        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2021.17, to: 2024.92, title: 'Ingeniero de Planificación y Optimización de Acceso Radio', place: 'Cochabamba',
+        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2021.17, to: 2024.92, title: 'Ingeniero de Planificación y Optimización de Acceso Radio', place: 'Cochabamba', lead: true,
           items: ['Diseño y optimización 3G/LTE FDD/TDD para Nokia, Huawei y ZTE con simulaciones en ASSET', 'Evaluación técnico-económica de soluciones de vendors y presupuestos CAPEX/OPEX', 'Ampliación de ancho de banda LTE in-house: reconocimiento por ahorro de USD 10.658'] },
         { org: 'VIVA', sub: 'Nuevatel PCS', from: 2024.92, to: 2025.17, title: 'Administrador de Optimización de Red', place: 'Cochabamba', lead: true,
           items: ['Lideré la optimización RAN 2G/3G/LTE: KPIs, experiencia del cliente y análisis de CAPEX/OPEX', 'Definí estrategias de optimización y planificación de capacidad', 'Coordiné drive test, incidentes críticos VIP/B2B y automatización con Python y SQL'] },
-        { org: 'TIGO', sub: 'Millicom', from: 2025.17, to: null, title: 'Ingeniero Sénior de Calidad de Redes de Radio', place: 'Santa Cruz', now: true,
+        { org: 'TIGO', sub: 'Millicom', from: 2025.17, to: null, title: 'Ingeniero Sénior de Calidad de Redes de Radio', place: 'Santa Cruz', now: true, lead: true,
           items: ['Análisis de rendimiento de la red LTE con foco en KPIs y experiencia del cliente', 'Troubleshooting y optimización RF de cobertura, capacidad y calidad', 'Análisis de OSS y analítica con QGIS y Python'] }
     ];
 
@@ -233,45 +233,50 @@
     function buildGantt(root) {
         var d = new Date(), nowY = d.getFullYear() + d.getMonth() / 12;
         ROLES.forEach(function (r) { if (r.now) r.to = Math.max(r.from + 0.3, nowY); });
-        var START = 2011, END = 2027, SPAN = END - START;
+        var START = 2011, END = Math.max(2027, Math.ceil(nowY + 0.2)), SPAN = END - START;
         var pct = function (y) { return ((y - START) / SPAN * 100) + '%'; };
-        var orgs = [];
-        ROLES.forEach(function (r) { if (orgs.indexOf(r.org) < 0) orgs.push(r.org); });
-        orgs = ['TIGO', 'VIVA', 'ENTEL', "Mercy's / Nokia"];
+        var ORG_CLASS = { 'TIGO': 'o-tigo', 'VIVA': 'o-viva', 'ENTEL': 'o-entel', "Mercy's / Nokia": 'o-nokia' };
 
         var inner = document.createElement('div');
         inner.className = 'gantt-inner';
+        inner.style.setProperty('--years', SPAN);
+
         var axis = document.createElement('div');
         axis.className = 'gantt-axis';
-        axis.innerHTML = '<span></span><div class="scale" aria-hidden="true"></div>';
-        for (var y = START; y <= END; y += 2) {
+        axis.innerHTML = '<span class="gantt-axis-label">Cargo</span><div class="scale" aria-hidden="true"></div>';
+        for (var y = START; y <= END; y++) {
             var s = document.createElement('span');
-            s.style.left = pct(y); s.textContent = y;
+            s.style.left = pct(y);
+            s.textContent = y;
+            if ((y - START) % 2) s.className = 'minor';
             axis.querySelector('.scale').appendChild(s);
         }
         inner.appendChild(axis);
 
         var buttons = [];
-        orgs.forEach(function (org) {
+        var order = ROLES.map(function (r, i) { return i; }).reverse(); // más reciente arriba
+        order.forEach(function (idx) {
+            var r = ROLES[idx];
             var row = document.createElement('div');
-            row.className = 'gantt-row';
-            var sub = ROLES.filter(function (r) { return r.org === org; })[0].sub;
-            row.innerHTML = '<div class="org">' + org + '<small>' + sub + '</small></div><div class="track"></div>';
-            var track = row.querySelector('.track');
-            ROLES.forEach(function (r, idx) {
-                if (r.org !== org) return;
-                var b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'bar' + (r.lead ? ' lead' : '');
-                b.style.left = pct(r.from);
-                b.style.width = 'calc(' + ((r.to - r.from) / SPAN * 100) + '% - 2px)';
-                b.textContent = r.title;
-                b.title = r.title + ' (' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)) + ')';
-                b.setAttribute('aria-pressed', 'false');
-                b.addEventListener('click', function () { select(idx); });
-                buttons[idx] = b;
-                track.appendChild(b);
-            });
+            row.className = 'gantt-row ' + (ORG_CLASS[r.org] || '');
+            var label = document.createElement('div');
+            label.className = 'gantt-label';
+            label.innerHTML = '<strong>' + r.title + '</strong><span>' + r.org + ' &middot; ' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)) + '</span>';
+            var track = document.createElement('div');
+            track.className = 'track';
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'bar' + (r.lead ? ' lead' : '');
+            b.style.left = pct(r.from);
+            b.style.width = 'max(10px, ' + ((r.to - r.from) / SPAN * 100) + '%)';
+            b.setAttribute('aria-label', r.title + ', ' + r.org + ', ' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)));
+            b.setAttribute('aria-pressed', 'false');
+            b.addEventListener('click', function () { select(idx); });
+            row.addEventListener('click', function (e) { if (e.target !== b) select(idx); });
+            buttons[idx] = { bar: b, row: row };
+            track.appendChild(b);
+            row.appendChild(label);
+            row.appendChild(track);
             inner.appendChild(row);
         });
         root.appendChild(inner);
@@ -279,14 +284,18 @@
         var detail = document.getElementById('roleDetail');
         function select(idx) {
             var r = ROLES[idx];
-            buttons.forEach(function (b, i) { if (b) b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
+            buttons.forEach(function (o, i) {
+                if (!o) return;
+                o.bar.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+                o.row.classList.toggle('selected', i === idx);
+            });
             if (!detail) return;
             detail.innerHTML =
                 '<div><div class="when">' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)) + '</div>' +
                 '<h3>' + r.title + '</h3><p class="org">' + r.org + ', ' + r.sub + '. ' + r.place + '</p></div>' +
                 '<ul>' + r.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
         }
-        select(ROLES.length - 2); // abre en el cargo de jefatura más reciente
+        select(ROLES.length - 1); // abre en el cargo actual
     }
 
     var yearEl = document.getElementById('year');
