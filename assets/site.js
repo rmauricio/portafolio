@@ -206,7 +206,7 @@
         { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2014.0, to: 2015.5, title: 'RF Drive Test Team Leader nacional', place: '9 ciudades de Bolivia', lead: true,
           items: ['Lideré el equipo nacional de drive test en Cochabamba, La Paz, Santa Cruz, Sucre, Tarija, Oruro, Potosí, Beni y Pando', 'Gestión de contratistas, riesgos, costos y reuniones de seguimiento del proyecto', 'Reportes de optimización GSM, UMTS, HSPA+ multi-carrier y LTE'] },
         { org: 'ENTEL', sub: 'Internet rural', from: 2015.5, to: 2017.0, title: 'Ingeniero de Acceso, red móvil e internet rural', place: 'La Paz', lead: true,
-          items: ['Responsable del rollout nacional de 551 sitios GSM/UMTS/HSDPA+: planificación, integración y optimización', 'Estimación, presupuesto, plan de riesgos y administración de contratos con proveedores', 'Predicciones de cobertura en ASSET para nuevas expansiones'] },
+          items: ['Responsable del rollout nacional de 551 sitios GSM/UMTS/HSDPA+: planificación, integración y optimización', 'Estimación, presupuesto, plan de riesgos y administración de contratos con proveedores', 'Proyecto 88 Power Cube: 88 sistemas DC fotovoltaicos para radiobases sin red eléctrica comercial', 'Predicciones de cobertura en ASSET para nuevas expansiones'] },
         { org: 'VIVA', sub: 'Nuevatel PCS', from: 2017.5, to: 2019.0, title: 'Especialista en Análisis de Red de Acceso', place: 'Cochabamba',
           items: ['Análisis de la red GSM/UMTS/LTE de Cochabamba y ciudades capitales', 'Detección de interferencias (RTWP), monitoreo de alarmas y KPIs, reclamos corporativos'] },
         { org: 'VIVA', sub: 'Nuevatel PCS', from: 2019.0, to: 2020.25, title: 'Modelador de Datos', place: 'Cochabamba', lead: true,

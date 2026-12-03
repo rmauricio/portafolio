@@ -585,3 +585,12 @@ p { margin: 0; }
 .awards-band .awards li { border-top-color: var(--rsrp-2); }
 .awards-band .awards span { color: color-mix(in srgb, var(--paper) 75%, var(--ink)); }
 .awards-band .awards strong { color: var(--paper); }
+
+/* ---------- Recomendaciones ---------- */
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.quote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.5rem; display: grid; gap: 1rem; align-content: space-between; }
+.quote blockquote { margin: 0; font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
+.quote blockquote p::before { content: "“"; color: var(--signal); font-family: var(--font-display); font-size: 2.2rem; line-height: 0; vertical-align: -0.55rem; margin-right: 0.15rem; }
+.quote figcaption { font-weight: 600; font-size: 0.92rem; }
+.quote figcaption span { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }
