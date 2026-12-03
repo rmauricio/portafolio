@@ -199,7 +199,7 @@
     var ROLES = [
         { org: 'TIGO', sub: 'Millicom', from: 2011.17, to: 2011.67, title: 'Practicante de Optimización de Acceso', place: 'Cochabamba',
           items: ['Optimización de cobertura y análisis de calidad de servicio GSM/UMTS', 'Recolección de datos de drive test e informes técnicos'] },
-        { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2012.25, to: 2012.58, title: 'Jefe técnico de drive test, proyecto Benchmarking', place: 'Cochabamba, Santa Cruz, La Paz',
+        { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2012.25, to: 2012.58, title: 'Jefe técnico de drive test, proyecto Benchmarking', place: 'Cochabamba, Santa Cruz, La Paz', lead: true,
           items: ['Jefe técnico del equipo de drive test y post proceso para el benchmarking 2012 del eje troncal'] },
         { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2012.58, to: 2014.0, title: 'Ingeniero de campo RF y capacitador', place: 'Santa Cruz y Cochabamba',
           items: ['Drive test para optimización GSM, UMTS/WCDMA, HSDPA y HSDPA+ por encargo de NSN para VIVA', 'Capacitador: formé a nuevo personal en el uso de TEMS Investigation para recolección de datos y post proceso'] },
@@ -233,69 +233,84 @@
     function buildGantt(root) {
         var d = new Date(), nowY = d.getFullYear() + d.getMonth() / 12;
         ROLES.forEach(function (r) { if (r.now) r.to = Math.max(r.from + 0.3, nowY); });
-        var START = 2011, END = Math.max(2027, Math.ceil(nowY + 0.2)), SPAN = END - START;
-        var pct = function (y) { return ((y - START) / SPAN * 100) + '%'; };
+        var START = 2011, END = Math.ceil(nowY + 0.01), SPAN = END - START;
+        var pct = function (y) { return ((y - START) / SPAN * 100).toFixed(3) + '%'; };
+        var span = function (a, b) { return 'left:' + pct(a) + ';width:' + ((b - a) / SPAN * 100).toFixed(3) + '%'; };
         var ORG_CLASS = { 'TIGO': 'o-tigo', 'VIVA': 'o-viva', 'ENTEL': 'o-entel', "Mercy's / Nokia": 'o-nokia' };
+        var ORG_NAME = { 'TIGO': 'TIGO', 'VIVA': 'VIVA', 'ENTEL': 'ENTEL', "Mercy's / Nokia": "Mercy's / Nokia" };
 
-        var inner = document.createElement('div');
-        inner.className = 'gantt-inner';
-        inner.style.setProperty('--years', SPAN);
-
-        var axis = document.createElement('div');
-        axis.className = 'gantt-axis';
-        axis.innerHTML = '<span class="gantt-axis-label">Cargo</span><div class="scale" aria-hidden="true"></div>';
-        for (var y = START; y <= END; y++) {
-            var s = document.createElement('span');
-            s.style.left = pct(y);
-            s.textContent = y;
-            if ((y - START) % 2) s.className = 'minor';
-            axis.querySelector('.scale').appendChild(s);
-        }
-        inner.appendChild(axis);
-
-        var buttons = [];
-        var order = ROLES.map(function (r, i) { return i; }).reverse(); // más reciente arriba
-        order.forEach(function (idx) {
-            var r = ROLES[idx];
-            var row = document.createElement('div');
-            row.className = 'gantt-row ' + (ORG_CLASS[r.org] || '');
-            var label = document.createElement('div');
-            label.className = 'gantt-label';
-            label.innerHTML = '<strong>' + r.title + '</strong><span>' + r.org + ' &middot; ' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)) + '</span>';
-            var track = document.createElement('div');
-            track.className = 'track';
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'bar' + (r.lead ? ' lead' : '');
-            b.style.left = pct(r.from);
-            b.style.width = 'max(10px, ' + ((r.to - r.from) / SPAN * 100) + '%)';
-            b.setAttribute('aria-label', r.title + ', ' + r.org + ', ' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)));
-            b.setAttribute('aria-pressed', 'false');
-            b.addEventListener('click', function () { select(idx); });
-            row.addEventListener('click', function (e) { if (e.target !== b) select(idx); });
-            buttons[idx] = { bar: b, row: row };
-            track.appendChild(b);
-            row.appendChild(label);
-            row.appendChild(track);
-            inner.appendChild(row);
+        // 1) Empleadores: tramos continuos por empresa
+        var stints = [];
+        ROLES.forEach(function (r, i) {
+            var last = stints[stints.length - 1];
+            if (last && last.org === r.org && r.from - last.to < 0.6) { last.to = r.to; last.roles.push(i); }
+            else stints.push({ org: r.org, from: r.from, to: r.to, roles: [i] });
         });
-        root.appendChild(inner);
+        // 2) Periodos liderando (une cargos con lead contiguos)
+        var leads = [];
+        ROLES.forEach(function (r) {
+            if (!r.lead) return;
+            var last = leads[leads.length - 1];
+            if (last && r.from - last.to < 0.6) last.to = r.to; else leads.push({ from: r.from, to: r.to });
+        });
+        var leadYears = leads.reduce(function (t, l) { return t + (l.to - l.from); }, 0);
 
-        var detail = document.getElementById('roleDetail');
-        function select(idx) {
-            var r = ROLES[idx];
-            buttons.forEach(function (o, i) {
-                if (!o) return;
-                o.bar.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
-                o.row.classList.toggle('selected', i === idx);
-            });
-            if (!detail) return;
-            detail.innerHTML =
-                '<div><div class="when">' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)) + '</div>' +
-                '<h3>' + r.title + '</h3><p class="org">' + r.org + ', ' + r.sub + '. ' + r.place + '</p></div>' +
-                '<ul>' + r.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+        var html = '<div class="tl-summary">' +
+            '<div class="tl-lane"><span class="tl-name">Dónde trabajé</span><div class="tl-track">' +
+            stints.map(function (st, k) {
+                var w = (st.to - st.from) / SPAN * 100;
+                return '<button type="button" class="tl-seg ' + ORG_CLASS[st.org] + '' + '" style="' + span(st.from, st.to) + '" data-stint="' + k + '" title="' + ORG_NAME[st.org] + ', ' + fmt(st.from) + ' a ' + (ROLES[st.roles[st.roles.length - 1]].now ? 'hoy' : fmt(st.to)) + '"><span>' + ORG_NAME[st.org] + '</span></button>';
+            }).join('') + '</div></div>' +
+            '<div class="tl-lane"><span class="tl-name">Liderando equipos</span><div class="tl-track">' +
+            leads.map(function (l) { return '<span class="tl-lead" style="' + span(l.from, l.to) + '"></span>'; }).join('') +
+            '</div></div>' +
+            '<div class="tl-lane tl-axis" aria-hidden="true"><span class="tl-name"></span><div class="tl-track">';
+        for (var y = START; y <= END; y++) {
+            if ((y - START) % 2 === 0 || y === END) html += '<span style="left:' + pct(y) + '">' + y + '</span>';
         }
-        select(ROLES.length - 1); // abre en el cargo actual
+        html += '</div></div>' +
+            '<p class="tl-legend">' + ['TIGO', "Mercy's / Nokia", 'ENTEL', 'VIVA'].map(function (o) { return '<span class="' + ORG_CLASS[o] + '"><i></i>' + o + '</span>'; }).join('') + '<span><i class="lead"></i>Liderando equipos</span></p>' +
+            '<p class="tl-caption">' + Math.floor(nowY - 2012) + ' años desde mi primer equipo a cargo; ' + Math.round(leadYears) + ' de ellos liderando personas o proyectos.</p>' +
+            '</div>';
+
+        // 3) Cargos, del más reciente al primero, agrupados por empresa
+        html += '<ol class="tl-roles">';
+        stints.slice().reverse().forEach(function (st) {
+            var k = stints.indexOf(st);
+            html += '<li class="tl-group ' + ORG_CLASS[st.org] + '" id="stint-' + k + '"><p class="tl-org"><i aria-hidden="true"></i>' + ORG_NAME[st.org] +
+                '<span>' + ROLES[st.roles[0]].sub + '</span></p><ol>';
+            st.roles.slice().reverse().forEach(function (idx) {
+                var r = ROLES[idx];
+                html += '<li><details' + (r.now ? ' open' : '') + '><summary>' +
+                    '<span class="tl-when">' + fmt(r.from) + ' a ' + (r.now ? 'hoy' : fmt(r.to)) + '</span>' +
+                    '<span class="tl-title">' + r.title + (r.lead ? ' <em class="tl-badge">Lideré equipo</em>' : '') + '</span>' +
+                    '</summary><div class="tl-body"><p class="tl-place">' + r.place + '</p><ul>' +
+                    r.items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div></details></li>';
+            });
+            html += '</ol></li>';
+        });
+        html += '</ol>';
+        root.innerHTML = html;
+
+        var segs = root.querySelectorAll('.tl-seg');
+        function fitLabels() {
+            Array.prototype.forEach.call(segs, function (b) {
+                b.classList.remove('narrow');
+                var sp = b.querySelector('span');
+                if (sp && sp.scrollWidth > b.clientWidth - 4) b.classList.add('narrow');
+            });
+        }
+        fitLabels();
+        if (window.ResizeObserver) new ResizeObserver(fitLabels).observe(root.querySelector('.tl-track'));
+        Array.prototype.forEach.call(root.querySelectorAll('.tl-seg'), function (b) {
+            b.addEventListener('click', function () {
+                var g = document.getElementById('stint-' + b.dataset.stint);
+                if (!g) return;
+                var first = g.querySelector('details');
+                if (first) first.open = true;
+                g.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+            });
+        });
     }
 
     /* ---------- Formación continua: cursos del CV por año y área ---------- */

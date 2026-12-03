@@ -200,18 +200,9 @@
             <div class="wrap">
                 <div class="block-head">
                     <h2>Trayectoria</h2>
-                    <p>Un cargo por fila, del más reciente al primero. Toca una fila para ver qué hice; las barras rellenas marcan donde lideré personas o proyectos.</p>
+                    <p>Arriba, de un vistazo: en qué empresa estuve cada año y cuándo lideré equipos. Abajo, cada cargo; tócalo para ver qué hice.</p>
                 </div>
-                <div class="gantt" id="gantt"></div>
-                <div class="gantt-note">
-                    <span><i class="lead"></i> Liderazgo de equipo o proyecto</span>
-                    <span><i></i> Rol técnico</span>
-                    <span class="o-tigo"><i class="org"></i> TIGO</span>
-                    <span class="o-viva"><i class="org"></i> VIVA</span>
-                    <span class="o-entel"><i class="org"></i> ENTEL</span>
-                    <span class="o-nokia"><i class="org"></i> Mercy's / Nokia</span>
-                </div>
-                <div class="role-detail" id="roleDetail" aria-live="polite"></div>
+                <div class="tl" id="gantt"></div>
             </div>
         </section>
 
@@ -332,28 +323,26 @@
                 <div>
                     <div class="block-head">
                         <h2>Código abierto</h2>
-                        <p>Herramientas que uso en el trabajo diario, publicadas en GitHub.</p>
+                        <p>Herramientas publicadas en GitHub. OptiNetDB, sus DAGs de Airflow y el plugin de QGIS son privados; se pueden ver en los videos.</p>
                     </div>
                     <ul class="list">
-                        <li><a href="https://github.com/rmauricio/Plugin_Qgis_RFDataBase" target="_blank" rel="noopener"><span class="lang">Plugin QGIS</span><strong>Plugin_Qgis_RFDataBase</strong><span>Conecta QGIS a PostgreSQL para ver CM data y KPIs en el mapa.</span></a></li>
-                        <li><a href="https://github.com/rmauricio/Optinet_DB_v1" target="_blank" rel="noopener"><span class="lang">Python</span><strong>Optinet_DB_v1</strong><span>Desarrollo de la base de datos de optimización OptiNetDB.</span></a></li>
-                        <li><a href="https://github.com/rmauricio/Apache_ariflow_DAGs_DB" target="_blank" rel="noopener"><span class="lang">Airflow</span><strong>Apache_ariflow_DAGs_DB</strong><span>DAGs que cargan los datos de red a OptiNetDB.</span></a></li>
                         <li><a href="https://github.com/rmauricio/-postgis_rf_sector_function" target="_blank" rel="noopener"><span class="lang">PL/pgSQL</span><strong>postgis_rf_sector_function</strong><span>Función PostGIS que dibuja sectores de antena.</span></a></li>
                         <li><a href="https://github.com/rmauricio/Best_server_pyqgis" target="_blank" rel="noopener"><span class="lang">PyQGIS</span><strong>Best_server_pyqgis</strong><span>Automatiza el gráfico de best server de drive test y celdas.</span></a></li>
+                        <li><a href="https://github.com/rmauricio/RF_python_code_QGIS" target="_blank" rel="noopener"><span class="lang">Python</span><strong>RF_python_code_QGIS</strong><span>Scripts de Python para trabajo RF en QGIS.</span></a></li>
                     </ul>
                 </div>
                 <div>
                     <div class="block-head">
                         <h2>Blog técnico</h2>
-                        <p>Tutoriales de RF, GIS y automatización, también publicados en LinkedIn.</p>
+                        <p>Tutoriales de RF, GIS y automatización publicados en LinkedIn.</p>
                     </div>
-                    <ul class="list">
-                        <li><a href="blog_3.html"><span class="lang">PyQGIS</span><strong>Best server y celdas LTE desde un log de drive test</strong><span>Colores automáticos por PCI con Python y QGIS.</span></a></li>
-                        <li><a href="blog_2.html"><span class="lang">QGIS</span><strong>Carga de archivos .TAP y .SHP de drive test</strong><span>Niveles de RSRP y estilos reutilizables.</span></a></li>
-                        <li><a href="blog_1.html"><span class="lang">QGIS</span><strong>Sectores RF con mapa de fondo</strong><span>Representar antenas con herramientas open source.</span></a></li>
-                        <li><a href="https://www.linkedin.com/pulse/c%25C3%25B3mo-representar-sectores-de-antenas-rf-con-postgis-en-cabrera-arias-bxc6e/" target="_blank" rel="noopener"><span class="lang">PostGIS</span><strong>Sectores de antenas RF con PostGIS</strong><span>Geometrías de sector directamente en PostgreSQL.</span></a></li>
-                    </ul>
-                    <p class="results-more"><a href="blog.html">Ir al blog</a></p>
+                    <div class="posts compact">
+                        <article class="post"><img src="images/blog/best-server.jpg" alt="" loading="lazy" width="720" height="405"><div class="post-body"><p class="post-meta">PyQGIS · 24 dic 2024</p><h3><a href="https://www.linkedin.com/pulse/visualizaci%C3%B3n-del-best-server-y-celdas-lte-partir-de-un-mauricio-zcije/" target="_blank" rel="noopener">Visualización del Best Server y celdas LTE a partir de un log de drive test</a></h3><p class="post-links"><a class="post-li" href="https://www.linkedin.com/pulse/visualizaci%C3%B3n-del-best-server-y-celdas-lte-partir-de-un-mauricio-zcije/" target="_blank" rel="noopener">Leer en LinkedIn</a></p></div></article>
+                        <article class="post"><img src="https://media.licdn.com/dms/image/v2/D4E12AQH2DwYHUc-2hQ/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1735678223365?e=2147483647&v=beta&t=XBdkCa54-R1m6N_wfSRqxHQfNs7drd3ZyeB4O2uUI7s" alt="" loading="lazy" width="720" height="405" onerror="this.onerror=null;this.src='images/home/caso-optinetdb.jpg'"><div class="post-body"><p class="post-meta">PostGIS · 31 dic 2024</p><h3><a href="https://www.linkedin.com/pulse/c%C3%B3mo-representar-sectores-de-antenas-rf-con-postgis-en-cabrera-arias-bxc6e/" target="_blank" rel="noopener">Cómo representar sectores de antenas RF con PostGIS en PostgreSQL</a></h3><p class="post-links"><a class="post-li" href="https://www.linkedin.com/pulse/c%C3%B3mo-representar-sectores-de-antenas-rf-con-postgis-en-cabrera-arias-bxc6e/" target="_blank" rel="noopener">Leer en LinkedIn</a></p></div></article>
+                        <article class="post"><img src="images/blog/drive-test-qgis.jpg" alt="" loading="lazy" width="720" height="405"><div class="post-body"><p class="post-meta">QGIS · 8 ago 2022</p><h3><a href="https://www.linkedin.com/pulse/carga-de-archivos-tapshp-drivetes-qgis-mauricio-cabrera-arias/" target="_blank" rel="noopener">Carga de archivos .TAP y .SHP de drive test a QGIS</a></h3><p class="post-links"><a class="post-li" href="https://www.linkedin.com/pulse/carga-de-archivos-tapshp-drivetes-qgis-mauricio-cabrera-arias/" target="_blank" rel="noopener">Leer en LinkedIn</a></p></div></article>
+                        <article class="post"><img src="images/blog/sectores-qgis.jpg" alt="" loading="lazy" width="720" height="405"><div class="post-body"><p class="post-meta">QGIS · 2 ago 2022</p><h3><a href="https://www.linkedin.com/pulse/crear-sectores-rf-con-mapa-de-fondo-en-qgis-mauricio-cabrera-arias/" target="_blank" rel="noopener">Crear sectores RF con mapa de fondo en QGIS</a></h3><p class="post-links"><a class="post-li" href="https://www.linkedin.com/pulse/crear-sectores-rf-con-mapa-de-fondo-en-qgis-mauricio-cabrera-arias/" target="_blank" rel="noopener">Leer en LinkedIn</a></p></div></article>
+                    </div>
+                    <p class="results-more"><a href="blog.html">Ir al blog</a> &nbsp; <a href="https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246/recent-activity/articles/" target="_blank" rel="noopener">Artículos en LinkedIn</a></p>
                 </div>
             </div>
         </section>
