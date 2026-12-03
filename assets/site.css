@@ -445,3 +445,51 @@ p { margin: 0; }
     .cases { grid-template-columns: 1fr; }
     .who img { width: 88px; height: 88px; }
 }
+
+/* ---------- Reconocimientos ---------- */
+.awards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.awards li { border-top: 3px solid var(--signal); padding-top: 0.8rem; display: grid; gap: 0.35rem; align-content: start; }
+.awards strong { font-family: var(--font-display); font-stretch: 110%; font-size: 1.08rem; line-height: 1.25; }
+.awards span { color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- Formación continua (gráfico) ---------- */
+:root { --a-rf: #1f5fbf; --a-redes: #7a5bd0; --a-datos: #0f8a73; --a-gestion: #c0710f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --a-rf: #6fa6ff; --a-redes: #a993f0; --a-datos: #3cc4a6; --a-gestion: #f0a24b; } }
+:root[data-theme="dark"] { --a-rf: #6fa6ff; --a-redes: #a993f0; --a-datos: #3cc4a6; --a-gestion: #f0a24b; }
+.a-rf { --a: var(--a-rf); } .a-redes { --a: var(--a-redes); } .a-datos { --a: var(--a-datos); } .a-gestion { --a: var(--a-gestion); }
+
+.learning { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 2.5vw, 1.5rem); margin: 0 0 2rem; display: grid; gap: 1rem; }
+.learning-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.learning-top h3 { font-size: var(--step-1); }
+.learning-top p { color: var(--muted); font-size: 0.92rem; }
+.learn-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.learn-chip { font-size: 0.85rem; padding: 0.35rem 0.8rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+.learn-chip i { width: 10px; height: 10px; border-radius: 2px; background: var(--a); }
+.learn-chip span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.learn-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.learn-chip[aria-pressed="true"] span { color: inherit; opacity: 0.75; }
+
+.learn-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.learn-chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; min-height: 230px; border-bottom: 1px solid var(--line); padding-bottom: 0; }
+.learn-col { all: unset; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; cursor: pointer; border-radius: 6px 6px 0 0; padding: 4px 1px 0; }
+.learn-col:disabled { cursor: default; }
+.learn-col:not(:disabled):hover, .learn-col[aria-pressed="true"] { background: var(--signal-soft); }
+.learn-col:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+.learn-col .stack { display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 18px; }
+.learn-col .stack i { display: block; height: 10px; border-radius: 2px; background: var(--a); }
+.learn-col .yr { font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1; padding-bottom: 4px; white-space: nowrap; }
+.learn-col[aria-pressed="true"] .yr { color: var(--ink); font-weight: 700; }
+
+.learn-detail { max-height: 300px; overflow-y: auto; }
+.learn-head { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.5rem; }
+.learn-head strong { font-family: var(--font-display); font-size: 1.4rem; color: var(--ink); margin-right: 0.35rem; }
+.learn-detail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.learn-detail li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 0.6rem; font-size: 0.9rem; }
+.learn-detail li i { width: 10px; height: 10px; border-radius: 2px; background: var(--a); margin-top: 0.35rem; }
+.learn-detail li strong { display: block; font-weight: 600; }
+.learn-detail li span span, .learn-detail li span { color: var(--muted); }
+.learn-detail li strong { color: var(--ink); }
+
+@media (max-width: 960px) { .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .learn-body { grid-template-columns: 1fr; } .learn-col .yr { font-size: 0.6rem; } }
+@media (max-width: 560px) { .awards { grid-template-columns: 1fr; } .learn-chart { gap: 1px; min-height: 200px; } .learn-col .stack i { height: 7px; } .learn-col .yr { writing-mode: vertical-rl; transform: rotate(180deg); } }

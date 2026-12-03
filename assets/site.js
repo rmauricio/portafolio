@@ -298,6 +298,173 @@
         select(ROLES.length - 1); // abre en el cargo actual
     }
 
+    /* ---------- Formación continua: cursos del CV por año y área ---------- */
+    var COURSES = [
+        [2005, "redes", "Assembly and maintenance of computers", "Universidad Católica Boliviana"],
+        [2008, "redes", "National Symposium on New Technologies INTEL", "Universidad Privada Boliviana"],
+        [2009, "redes", "Grounding systems for telecommunications", "Comteco Corporation"],
+        [2009, "redes", "Planning of 3.5G cellular networks", "Universidad Católica Boliviana"],
+        [2009, "redes", "Satellite Systems", "Comteco Corporation"],
+        [2009, "redes", "Technologies made in Bolivia", "Universidad Privada Boliviana"],
+        [2009, "redes", "VoIP Basics", "Comteco Corporation"],
+        [2010, "redes", "CCNA 1: Network Fundamentals (4.0)", "Cisco Networking Academy"],
+        [2010, "redes", "CCNA 2: Routing Protocols and concepts (4.0)", "Cisco Networking Academy"],
+        [2010, "redes", "Planning of 3G cellular networks", "Universidad Católica Boliviana"],
+        [2010, "redes", "Structured cabling", "Universidad Católica Boliviana"],
+        [2010, "redes", "Telecommunications power and energy systems", "Comteco Corporation"],
+        [2011, "redes", "CCNA 3: LAN switching and Wireless (4.0)", "Cisco Networking Academy"],
+        [2011, "redes", "CCNA 4: WAN access (4.0)", "Cisco Networking Academy"],
+        [2015, "redes", "Jupiter srs System – Terminal Installation and operations training", "Hughes Satellite Solutions"],
+        [2016, "gestion", "Introduction to Project Risk Management", "PMI Bolivia"],
+        [2016, "gestion", "Practical Project Management (PMBOK-Guide)", "Universidad Católica Boliviana"],
+        [2016, "gestion", "Project management with Microsoft Project and PMBOK", "CEGOS"],
+        [2016, "redes", "GSM/UMTS SRAN8.0 BTS Operation and Maintenance Training", "Huawei Technologies"],
+        [2016, "redes", "Introduction to the planning and optimization of mobile telecommunications networks", "E-SocialTech Training"],
+        [2016, "redes", "LTE air interface & signaling", "E-SocialTech Training"],
+        [2016, "redes", "MOSFTX3000 (ATCA) Operation and Maintenance Training", "Huawei Technologies"],
+        [2016, "redes", "Mobile SoftSwitch Fundamental Training", "Huawei Technologies"],
+        [2016, "redes", "Nat and load balancing – What's new in the IPv6 Protocol", "Cisco Networking Academy"],
+        [2016, "redes", "UGW Routine Operation and Maintenance Training (2G/3G/4G)", "Huawei Technologies"],
+        [2016, "redes", "UMG8900(IMS) Operation and Maintenance Training", "Huawei Technologies"],
+        [2016, "redes", "USN ATCA platform Operation and Maintenance Training", "Huawei Technologies"],
+        [2016, "rf", "WCDMA RAN Principle Training", "Huawei Technologies"],
+        [2016, "rf", "WCDMA RF Optimization Training", "Huawei Technologies"],
+        [2016, "rf", "WCDMA Radio Network Design and Planning Training", "Huawei Technologies"],
+        [2017, "rf", "LTE Fundamentals for Engineers eLearning", "Qualcomm Wireless Academy"],
+        [2017, "rf", "LTE Release 8/9 Technical Overview eLearning", "Qualcomm Wireless Academy"],
+        [2019, "datos", "Data Engineering with Python", "Platzi"],
+        [2019, "datos", "Data Science", "Platzi"],
+        [2019, "datos", "Database Basics", "Platzi"],
+        [2019, "datos", "MongoDB Basic Course", "Platzi"],
+        [2019, "datos", "PostgreSQL", "Platzi"],
+        [2019, "datos", "Practical course with Python", "Platzi"],
+        [2019, "datos", "Practical fundamentals of machine learning", "Platzi"],
+        [2019, "datos", "R fundamentals", "Platzi"],
+        [2019, "datos", "SQL and MySQL", "Platzi"],
+        [2019, "gestion", "Leaders in training", "Platzi"],
+        [2020, "datos", "Introduction to Deep Learning", "Platzi"],
+        [2020, "datos", "Introduction to Machine Learning", "Platzi"],
+        [2020, "datos", "Linear Regression with Python", "Platzi"],
+        [2020, "datos", "Machine Learning applied with Python", "Platzi"],
+        [2020, "gestion", "Effective communication for teams", "Platzi"],
+        [2020, "gestion", "Emotional intelligence", "Platzi"],
+        [2020, "gestion", "Engineering Management", "Platzi"],
+        [2020, "gestion", "Leadership for work teams", "Platzi"],
+        [2020, "gestion", "Motivation for work teams", "Platzi"],
+        [2020, "gestion", "Oratory and public speaking", "Platzi"],
+        [2020, "gestion", "Project Management Basics", "Platzi"],
+        [2020, "gestion", "StoryTelling", "Platzi"],
+        [2020, "rf", "Huawei LTE KPI's", "Mobil Networks"],
+        [2020, "rf", "Huawei LTE Optimization", "Mobil Networks"],
+        [2020, "rf", "Huawei LTE Parameters", "Mobil Networks"],
+        [2020, "rf", "Nokia LTE KPI's", "Mobil Networks"],
+        [2020, "rf", "Nokia Optimization", "Mobil Networks"],
+        [2021, "rf", "5G Hardware", "Telcoma Global"],
+        [2021, "rf", "Ericsson LTE KPI & counters", "Mobil Networks"],
+        [2021, "rf", "Ericsson LTE optimization", "Mobil Networks"],
+        [2021, "rf", "Ericsson LTE parameters", "Mobil Networks"],
+        [2021, "rf", "Ericsson VoLTE optimization", "Mobil Networks"],
+        [2021, "rf", "HSDPA ADVANCED", "Mobil Networks"],
+        [2021, "rf", "HSDPA OVERVIEW", "Mobil Networks"],
+        [2021, "rf", "Integration and commissioning RBS/RNC/MSS Nokia", "Mobil Networks"],
+        [2021, "rf", "Open RAN Enabling Wireless Networks", "Parallel Wireless"],
+        [2021, "rf", "WCDMA BASICS", "Mobil Networks"],
+        [2021, "rf", "WCDMA CAPACITY", "Mobil Networks"],
+        [2021, "rf", "WCDMA HANDOVERS", "Mobil Networks"],
+        [2021, "rf", "WCDMA RAB BEARERS", "Mobil Networks"],
+        [2021, "rf", "WCDMA SWITCH AND POWER", "Mobil Networks"],
+        [2022, "datos", "IPA-Automatización de Procesos Inteligente con Python", "Udemy"],
+        [2022, "rf", "3G Optimization Basics", "Udemy"],
+        [2022, "rf", "Geolocation system & drive test minimization", "Mobil Networks"],
+        [2022, "rf", "HSPA Optimization", "Udemy"],
+        [2022, "rf", "LTE Drop Call - RF Optimization Nokia", "Udemy"],
+        [2023, "datos", "Comienza con Airflow", "Datamedia"],
+        [2023, "rf", "LTE Accessibility - RF Optimization Nokia", "Udemy"],
+        [2024, "datos", "QGIS Avanzado", "Udemy"],
+        [2024, "gestion", "Fundamentos de la Dirección de Proyectos Predictivos", "Project Management Institute"],
+        [2025, "gestion", "Fundamentos de la Dirección de Proyectos Ágiles", "Project Management Institute"]
+    ];
+    var AREAS = {
+        rf: 'RF y vendors',
+        redes: 'Redes y telecom',
+        datos: 'Datos y automatización',
+        gestion: 'Gestión y liderazgo'
+    };
+    var learn = document.getElementById('learning');
+    if (learn) buildLearning(learn);
+
+    function buildLearning(root) {
+        var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+        var years = COURSES.map(function (c) { return c[0]; });
+        var Y0 = Math.min.apply(null, years), Y1 = Math.max.apply(null, years);
+        var filter = 'all', current = null;
+
+        var total = root.querySelector('[data-learn-total]');
+        var chips = root.querySelector('.learn-filters');
+        var chart = root.querySelector('.learn-chart');
+        var detail = root.querySelector('.learn-detail');
+
+        // Chips de filtro con su conteo
+        var allBtn = chip('all', 'Todas', COURSES.length);
+        chips.appendChild(allBtn);
+        Object.keys(AREAS).forEach(function (k) {
+            chips.appendChild(chip(k, AREAS[k], COURSES.filter(function (c) { return c[1] === k; }).length));
+        });
+        function chip(key, label, n) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip learn-chip' + (key !== 'all' ? ' a-' + key : '');
+            b.innerHTML = (key !== 'all' ? '<i aria-hidden="true"></i>' : '') + esc(label) + ' <span>' + n + '</span>';
+            b.setAttribute('aria-pressed', key === filter ? 'true' : 'false');
+            b.addEventListener('click', function () { filter = key; render(); });
+            b.dataset.key = key;
+            return b;
+        }
+
+        var cols = [];
+        for (var y = Y0; y <= Y1; y++) {
+            var col = document.createElement('button');
+            col.type = 'button';
+            col.className = 'learn-col';
+            col.dataset.year = y;
+            col.innerHTML = '<span class="stack"></span><span class="yr">' + (y % 5 === 0 || y === Y1 ? y : '&rsquo;' + String(y).slice(2)) + '</span>';
+            (function (yy) { col.addEventListener('click', function () { current = yy; render(); }); })(y);
+            chart.appendChild(col);
+            cols.push(col);
+        }
+
+        function list() {
+            return COURSES.filter(function (c) { return filter === 'all' || c[1] === filter; });
+        }
+
+        function render() {
+            var rows = list();
+            Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', b.dataset.key === filter ? 'true' : 'false'); });
+            if (total) total.textContent = rows.length + ' cursos y talleres desde ' + Math.min.apply(null, rows.map(function (c) { return c[0]; }));
+            var byYear = {};
+            rows.forEach(function (c) { (byYear[c[0]] = byYear[c[0]] || []).push(c); });
+            if (current === null || !byYear[current]) {
+                // abre en el año con más cursos
+                current = Object.keys(byYear).sort(function (a, b) { return byYear[b].length - byYear[a].length || b - a; })[0] | 0;
+            }
+            cols.forEach(function (col) {
+                var y = +col.dataset.year, items = byYear[y] || [];
+                var stack = col.querySelector('.stack');
+                stack.innerHTML = items.map(function (c) { return '<i class="a-' + c[1] + '"></i>'; }).join('');
+                col.disabled = !items.length;
+                col.setAttribute('aria-pressed', y === current ? 'true' : 'false');
+                col.setAttribute('aria-label', y + ': ' + items.length + (items.length === 1 ? ' curso' : ' cursos'));
+            });
+            var sel = byYear[current] || [];
+            detail.innerHTML = '<p class="learn-head"><strong>' + current + '</strong> ' + sel.length + (sel.length === 1 ? ' curso' : ' cursos') +
+                (filter !== 'all' ? ' de ' + esc(AREAS[filter].toLowerCase()) : '') + '</p>' +
+                '<ul>' + sel.map(function (c) {
+                    return '<li class="a-' + c[1] + '"><i aria-hidden="true"></i><span><strong>' + esc(c[2]) + '</strong>' + esc(c[3]) + '</span></li>';
+                }).join('') + '</ul>';
+        }
+        render();
+    }
+
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
