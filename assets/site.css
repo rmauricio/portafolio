@@ -564,3 +564,24 @@ p { margin: 0; }
 .posts.compact h3 { font-size: 0.95rem; }
 .posts.compact .post-links { font-size: 0.85rem; }
 @media (max-width: 560px) { .posts { grid-template-columns: 1fr; } }
+
+/* ---------- Datos clave del hero ---------- */
+.hero-proof { list-style: none; margin: 0.25rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.95rem; color: var(--muted); }
+.hero-proof li { padding-left: 1rem; position: relative; }
+.hero-proof li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--rsrp-1); }
+.hero-proof strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Mis mapas como fondo ---------- */
+.has-map { position: relative; isolation: isolate; overflow: hidden; }
+.has-map::before { content: ""; position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; }
+.has-map::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.contact.has-map::before { background-image: url("../images/home/fondo-drive-test.jpg"); }
+.contact.has-map::after { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 94%, transparent) 0%, color-mix(in srgb, var(--ink) 86%, transparent) 55%, color-mix(in srgb, var(--ink) 62%, transparent) 100%); }
+.contact.has-map { background: var(--ink); }
+.awards-band { background: var(--ink); color: var(--paper); }
+.awards-band.has-map::before { background-image: url("../images/home/fondo-sectores.jpg"); background-position: 70% 40%; }
+.awards-band.has-map::after { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 95%, transparent) 30%, color-mix(in srgb, var(--ink) 72%, transparent) 100%); }
+.awards-band h2 { color: var(--paper); }
+.awards-band .awards li { border-top-color: var(--rsrp-2); }
+.awards-band .awards span { color: color-mix(in srgb, var(--paper) 75%, var(--ink)); }
+.awards-band .awards strong { color: var(--paper); }
