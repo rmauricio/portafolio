@@ -196,33 +196,54 @@
     }
 
     /* ---------- Trayectoria tipo Gantt ---------- */
-    var ROLES = [
-        { org: 'TIGO', sub: 'Millicom', from: 2011.17, to: 2011.67, title: 'Practicante de Optimización de Acceso', place: 'Cochabamba',
-          items: ['Optimización de cobertura y análisis de calidad de servicio GSM/UMTS', 'Recolección de datos de drive test e informes técnicos'] },
-        { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2012.25, to: 2012.58, title: 'Jefe técnico de drive test, proyecto Benchmarking', place: 'Cochabamba, Santa Cruz, La Paz', lead: true,
-          items: ['Jefe técnico del equipo de drive test y post proceso para el benchmarking 2012 del eje troncal'] },
-        { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2012.58, to: 2014.0, title: 'Ingeniero de campo RF y capacitador', place: 'Santa Cruz y Cochabamba',
-          items: ['Drive test para optimización GSM, UMTS/WCDMA, HSDPA y HSDPA+ por encargo de NSN para VIVA', 'Capacitador: formé a nuevo personal en el uso de TEMS Investigation para recolección de datos y post proceso'] },
-        { org: "Mercy's / Nokia", sub: 'Servicios para NSN', from: 2014.0, to: 2015.5, title: 'RF Drive Test Team Leader nacional', place: '9 ciudades de Bolivia', lead: true,
-          items: ['Lideré el equipo nacional de drive test en Cochabamba, La Paz, Santa Cruz, Sucre, Tarija, Oruro, Potosí, Beni y Pando', 'Gestión de contratistas, riesgos, costos y reuniones de seguimiento del proyecto', 'Reportes de optimización GSM, UMTS, HSPA+ multi-carrier y LTE'] },
-        { org: 'ENTEL', sub: 'Internet rural', from: 2015.5, to: 2017.0, title: 'Ingeniero de Acceso, red móvil e internet rural', place: 'La Paz', lead: true,
-          items: ['Responsable del rollout nacional de 551 sitios GSM/UMTS/HSDPA+: planificación, integración y optimización', 'Estimación, presupuesto, plan de riesgos y administración de contratos con proveedores', 'Proyecto 88 Power Cube: 88 sistemas DC fotovoltaicos para radiobases sin red eléctrica comercial', 'Predicciones de cobertura en ASSET para nuevas expansiones'] },
-        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2017.5, to: 2019.0, title: 'Especialista en Análisis de Red de Acceso', place: 'Cochabamba',
-          items: ['Análisis de la red GSM/UMTS/LTE de Cochabamba y ciudades capitales', 'Detección de interferencias (RTWP), monitoreo de alarmas y KPIs, reclamos corporativos'] },
-        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2019.0, to: 2020.25, title: 'Modelador de Datos', place: 'Cochabamba', lead: true,
-          items: ['Líder del grupo de modelado de datos y automatización para análisis de red, expansión, mercado y calidad', 'Reportes regulatorios y de capacidad en Tableau; auditoría de parámetros con Tableau Prep'] },
-        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2020.25, to: 2021.17, title: 'Optimizador de Red de Acceso', place: 'Cochabamba', lead: true,
-          items: ['Optimización 2G/3G/LTE FDD-TDD, planes de vecinas, TAC/LAC y licencias RRC', 'Activación y tuning de X2 y ANR; CAPEX/OPEX del área de optimización'] },
-        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2021.17, to: 2024.92, title: 'Ingeniero de Planificación y Optimización de Acceso Radio', place: 'Cochabamba', lead: true,
-          items: ['Diseño y optimización 3G/LTE FDD/TDD para Nokia, Huawei y ZTE con simulaciones en ASSET', 'Evaluación técnico-económica de soluciones de vendors y presupuestos CAPEX/OPEX', 'Ampliación de ancho de banda LTE in-house: reconocimiento por ahorro de USD 10.658'] },
-        { org: 'VIVA', sub: 'Nuevatel PCS', from: 2024.92, to: 2025.17, title: 'Administrador de Optimización de Red', place: 'Cochabamba', lead: true,
-          items: ['Lideré la optimización RAN 2G/3G/LTE: KPIs, experiencia del cliente y análisis de CAPEX/OPEX', 'Definí estrategias de optimización y planificación de capacidad', 'Coordiné drive test, incidentes críticos VIP/B2B y automatización con Python y SQL'] },
-        { org: 'TIGO', sub: 'Millicom', from: 2025.17, to: null, title: 'Ingeniero Sénior de Calidad de Redes de Radio', place: 'Santa Cruz', now: true, lead: true,
-          items: ['Análisis de rendimiento de la red LTE con foco en KPIs y experiencia del cliente', 'Troubleshooting y optimización RF de cobertura, capacidad y calidad', 'Análisis de OSS y analítica con QGIS y Python'] }
-    ];
 
-    var gantt = document.getElementById('gantt');
-    if (gantt) buildGantt(gantt);
+    /* ---------- Datos: todo el contenido editable vive en /data ---------- */
+    function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+    function ym(v) { if (!v) return null; var p = String(v).split('-'); return +p[0] + ((+p[1] || 1) - 1) / 12; }
+    function loadJSON(name) {
+        return fetch('data/' + name + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(name); return r.json(); });
+    }
+    var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    function fecha(iso) { var p = String(iso).split('-'); return (p[2] ? +p[2] + ' ' : '') + MESES[(+p[1] || 1) - 1] + ' ' + p[0]; }
+
+    function when(id, name, fn) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        loadJSON(name).then(function (d) { fn(el, d); }).catch(function () { el.classList.add('data-error'); });
+    }
+    when('gantt', 'trayectoria', buildGantt);
+    when('learning', 'formacion', buildLearning);
+    when('postsHome', 'articulos', function (el, d) { buildPosts(el, d, true); });
+    when('postsBlog', 'articulos', function (el, d) { buildPosts(el, d, false); });
+    when('recs', 'recomendaciones', buildRecs);
+
+    function buildPosts(root, d, compact) {
+        root.innerHTML = d.articulos.map(function (p) {
+            var fb = p.imagen_respaldo ? ' onerror="this.onerror=null;this.src=\'' + esc(p.imagen_respaldo) + '\'"' : '';
+            var links = '<a class="post-li" href="' + esc(p.url) + '" target="_blank" rel="noopener">Leer en LinkedIn</a>';
+            if (p.copia_local && !compact) links += '<a href="' + esc(p.copia_local) + '">Copia en este sitio</a>';
+            return '<article class="post">' +
+                (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" loading="lazy" width="720" height="405"' + fb + '>' : '') +
+                '<div class="post-body"><p class="post-meta">' + esc(p.tema) + ' · ' + fecha(p.fecha) + '</p>' +
+                '<h3><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.titulo) + '</a></h3>' +
+                (compact ? '' : '<p class="post-sum">' + esc(p.resumen) + '</p>') +
+                '<p class="post-links">' + links + '</p></div></article>';
+        }).join('');
+        var all = document.querySelectorAll('[data-articulos-todos]');
+        Array.prototype.forEach.call(all, function (a) { a.href = d.todos; });
+    }
+
+    function buildRecs(root, d) {
+        var list = d.recomendaciones.filter(function (r) { return r.mostrar !== false; });
+        root.innerHTML = list.map(function (r) {
+            return '<figure class="quote"><blockquote><p>' + esc(r.texto) + '</p></blockquote>' +
+                '<figcaption>' + esc(r.autor) + (r.empresa ? ', ' + esc(r.empresa) : '') + (r.traducido ? ' <span>Traducido del inglés</span>' : '') + '</figcaption></figure>';
+        }).join('');
+        var n = document.getElementById('recsCount');
+        if (n) n.textContent = (list.length === 2 ? 'Dos' : list.length) + ' de las ' + d.total + ' recomendaciones que tengo en LinkedIn.';
+        var a = document.getElementById('recsAll');
+        if (a) { a.href = d.todas; a.textContent = 'Ver las ' + d.total + ' recomendaciones en LinkedIn'; }
+    }
 
     function fmt(y) {
         var m = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -230,14 +251,17 @@
         return m[mo] + ' ' + yr;
     }
 
-    function buildGantt(root) {
+    function buildGantt(root, data) {
+        var COLORS = data.empresas || {};
+        var ROLES = data.cargos.map(function (c) {
+            return { org: c.empresa, sub: c.detalle || '', title: c.cargo, place: c.lugar || '', from: ym(c.desde), to: ym(c.hasta), now: !!c.actual || !c.hasta, lead: !!c.lidera, items: c.logros || [] };
+        }).sort(function (a, b) { return a.from - b.from; });
+        var orgStyle = function (o) { return '--org:' + (COLORS[o] || '#586679'); };
         var d = new Date(), nowY = d.getFullYear() + d.getMonth() / 12;
         ROLES.forEach(function (r) { if (r.now) r.to = Math.max(r.from + 0.3, nowY); });
         var START = 2011, END = Math.ceil(nowY + 0.01), SPAN = END - START;
         var pct = function (y) { return ((y - START) / SPAN * 100).toFixed(3) + '%'; };
         var span = function (a, b) { return 'left:' + pct(a) + ';width:' + ((b - a) / SPAN * 100).toFixed(3) + '%'; };
-        var ORG_CLASS = { 'TIGO': 'o-tigo', 'VIVA': 'o-viva', 'ENTEL': 'o-entel', "Mercy's / Nokia": 'o-nokia' };
-        var ORG_NAME = { 'TIGO': 'TIGO', 'VIVA': 'VIVA', 'ENTEL': 'ENTEL', "Mercy's / Nokia": "Mercy's / Nokia" };
 
         // 1) Empleadores: tramos continuos por empresa
         var stints = [];
@@ -259,7 +283,7 @@
             '<div class="tl-lane"><span class="tl-name">Dónde trabajé</span><div class="tl-track">' +
             stints.map(function (st, k) {
                 var w = (st.to - st.from) / SPAN * 100;
-                return '<button type="button" class="tl-seg ' + ORG_CLASS[st.org] + '' + '" style="' + span(st.from, st.to) + '" data-stint="' + k + '" title="' + ORG_NAME[st.org] + ', ' + fmt(st.from) + ' a ' + (ROLES[st.roles[st.roles.length - 1]].now ? 'hoy' : fmt(st.to)) + '"><span>' + ORG_NAME[st.org] + '</span></button>';
+                return '<button type="button" class="tl-seg" style="' + orgStyle(st.org) + ';' + span(st.from, st.to) + '" data-stint="' + k + '" title="' + esc(st.org) + ', ' + fmt(st.from) + ' a ' + (ROLES[st.roles[st.roles.length - 1]].now ? 'hoy' : fmt(st.to)) + '"><span>' + esc(st.org) + '</span></button>';
             }).join('') + '</div></div>' +
             '<div class="tl-lane"><span class="tl-name">Liderando equipos</span><div class="tl-track">' +
             leads.map(function (l) { return '<span class="tl-lead" style="' + span(l.from, l.to) + '"></span>'; }).join('') +
@@ -269,7 +293,7 @@
             if ((y - START) % 2 === 0 || y === END) html += '<span style="left:' + pct(y) + '">' + y + '</span>';
         }
         html += '</div></div>' +
-            '<p class="tl-legend">' + ['TIGO', "Mercy's / Nokia", 'ENTEL', 'VIVA'].map(function (o) { return '<span class="' + ORG_CLASS[o] + '"><i></i>' + o + '</span>'; }).join('') + '<span><i class="lead"></i>Liderando equipos</span></p>' +
+            '<p class="tl-legend">' + stints.map(function (st) { return st.org; }).filter(function (o, i, arr) { return arr.indexOf(o) === i; }).map(function (o) { return '<span style="' + orgStyle(o) + '"><i></i>' + esc(o) + '</span>'; }).join('') + '<span><i class="lead"></i>Liderando equipos</span></p>' +
             '<p class="tl-caption">' + Math.floor(nowY - 2012) + ' años desde mi primer equipo a cargo; ' + Math.round(leadYears) + ' de ellos liderando personas o proyectos.</p>' +
             '</div>';
 
@@ -277,7 +301,7 @@
         html += '<ol class="tl-roles">';
         stints.slice().reverse().forEach(function (st) {
             var k = stints.indexOf(st);
-            html += '<li class="tl-group ' + ORG_CLASS[st.org] + '" id="stint-' + k + '"><p class="tl-org"><i aria-hidden="true"></i>' + ORG_NAME[st.org] +
+            html += '<li class="tl-group" style="' + orgStyle(st.org) + '" id="stint-' + k + '"><p class="tl-org"><i aria-hidden="true"></i>' + esc(st.org) +
                 '<span>' + ROLES[st.roles[0]].sub + '</span></p><ol>';
             st.roles.slice().reverse().forEach(function (idx) {
                 var r = ROLES[idx];
@@ -314,107 +338,15 @@
     }
 
     /* ---------- Formación continua: cursos del CV por año y área ---------- */
-    var COURSES = [
-        [2005, "redes", "Assembly and maintenance of computers", "Universidad Católica Boliviana"],
-        [2008, "redes", "National Symposium on New Technologies INTEL", "Universidad Privada Boliviana"],
-        [2009, "redes", "Grounding systems for telecommunications", "Comteco Corporation"],
-        [2009, "redes", "Planning of 3.5G cellular networks", "Universidad Católica Boliviana"],
-        [2009, "redes", "Satellite Systems", "Comteco Corporation"],
-        [2009, "redes", "Technologies made in Bolivia", "Universidad Privada Boliviana"],
-        [2009, "redes", "VoIP Basics", "Comteco Corporation"],
-        [2010, "redes", "CCNA 1: Network Fundamentals (4.0)", "Cisco Networking Academy"],
-        [2010, "redes", "CCNA 2: Routing Protocols and concepts (4.0)", "Cisco Networking Academy"],
-        [2010, "redes", "Planning of 3G cellular networks", "Universidad Católica Boliviana"],
-        [2010, "redes", "Structured cabling", "Universidad Católica Boliviana"],
-        [2010, "redes", "Telecommunications power and energy systems", "Comteco Corporation"],
-        [2011, "redes", "CCNA 3: LAN switching and Wireless (4.0)", "Cisco Networking Academy"],
-        [2011, "redes", "CCNA 4: WAN access (4.0)", "Cisco Networking Academy"],
-        [2015, "redes", "Jupiter srs System – Terminal Installation and operations training", "Hughes Satellite Solutions"],
-        [2016, "gestion", "Introduction to Project Risk Management", "PMI Bolivia"],
-        [2016, "gestion", "Practical Project Management (PMBOK-Guide)", "Universidad Católica Boliviana"],
-        [2016, "gestion", "Project management with Microsoft Project and PMBOK", "CEGOS"],
-        [2016, "redes", "GSM/UMTS SRAN8.0 BTS Operation and Maintenance Training", "Huawei Technologies"],
-        [2016, "redes", "Introduction to the planning and optimization of mobile telecommunications networks", "E-SocialTech Training"],
-        [2016, "redes", "LTE air interface & signaling", "E-SocialTech Training"],
-        [2016, "redes", "MOSFTX3000 (ATCA) Operation and Maintenance Training", "Huawei Technologies"],
-        [2016, "redes", "Mobile SoftSwitch Fundamental Training", "Huawei Technologies"],
-        [2016, "redes", "Nat and load balancing – What's new in the IPv6 Protocol", "Cisco Networking Academy"],
-        [2016, "redes", "UGW Routine Operation and Maintenance Training (2G/3G/4G)", "Huawei Technologies"],
-        [2016, "redes", "UMG8900(IMS) Operation and Maintenance Training", "Huawei Technologies"],
-        [2016, "redes", "USN ATCA platform Operation and Maintenance Training", "Huawei Technologies"],
-        [2016, "rf", "WCDMA RAN Principle Training", "Huawei Technologies"],
-        [2016, "rf", "WCDMA RF Optimization Training", "Huawei Technologies"],
-        [2016, "rf", "WCDMA Radio Network Design and Planning Training", "Huawei Technologies"],
-        [2017, "rf", "LTE Fundamentals for Engineers eLearning", "Qualcomm Wireless Academy"],
-        [2017, "rf", "LTE Release 8/9 Technical Overview eLearning", "Qualcomm Wireless Academy"],
-        [2019, "datos", "Data Engineering with Python", "Platzi"],
-        [2019, "datos", "Data Science", "Platzi"],
-        [2019, "datos", "Database Basics", "Platzi"],
-        [2019, "datos", "MongoDB Basic Course", "Platzi"],
-        [2019, "datos", "PostgreSQL", "Platzi"],
-        [2019, "datos", "Practical course with Python", "Platzi"],
-        [2019, "ia", "Practical fundamentals of machine learning", "Platzi"],
-        [2019, "datos", "R fundamentals", "Platzi"],
-        [2019, "datos", "SQL and MySQL", "Platzi"],
-        [2019, "gestion", "Leaders in training", "Platzi"],
-        [2020, "ia", "Introduction to Deep Learning", "Platzi"],
-        [2020, "ia", "Introduction to Machine Learning", "Platzi"],
-        [2020, "datos", "Linear Regression with Python", "Platzi"],
-        [2020, "ia", "Machine Learning applied with Python", "Platzi"],
-        [2020, "gestion", "Effective communication for teams", "Platzi"],
-        [2020, "gestion", "Emotional intelligence", "Platzi"],
-        [2020, "gestion", "Engineering Management", "Platzi"],
-        [2020, "gestion", "Leadership for work teams", "Platzi"],
-        [2020, "gestion", "Motivation for work teams", "Platzi"],
-        [2020, "gestion", "Oratory and public speaking", "Platzi"],
-        [2020, "gestion", "Project Management Basics", "Platzi"],
-        [2020, "gestion", "StoryTelling", "Platzi"],
-        [2020, "rf", "Huawei LTE KPI's", "Mobil Networks"],
-        [2020, "rf", "Huawei LTE Optimization", "Mobil Networks"],
-        [2020, "rf", "Huawei LTE Parameters", "Mobil Networks"],
-        [2020, "rf", "Nokia LTE KPI's", "Mobil Networks"],
-        [2020, "rf", "Nokia Optimization", "Mobil Networks"],
-        [2021, "rf", "5G Hardware", "Telcoma Global"],
-        [2021, "rf", "Ericsson LTE KPI & counters", "Mobil Networks"],
-        [2021, "rf", "Ericsson LTE optimization", "Mobil Networks"],
-        [2021, "rf", "Ericsson LTE parameters", "Mobil Networks"],
-        [2021, "rf", "Ericsson VoLTE optimization", "Mobil Networks"],
-        [2021, "rf", "HSDPA ADVANCED", "Mobil Networks"],
-        [2021, "rf", "HSDPA OVERVIEW", "Mobil Networks"],
-        [2021, "rf", "Integration and commissioning RBS/RNC/MSS Nokia", "Mobil Networks"],
-        [2021, "rf", "Open RAN Enabling Wireless Networks", "Parallel Wireless"],
-        [2021, "rf", "WCDMA BASICS", "Mobil Networks"],
-        [2021, "rf", "WCDMA CAPACITY", "Mobil Networks"],
-        [2021, "rf", "WCDMA HANDOVERS", "Mobil Networks"],
-        [2021, "rf", "WCDMA RAB BEARERS", "Mobil Networks"],
-        [2021, "rf", "WCDMA SWITCH AND POWER", "Mobil Networks"],
-        [2022, "datos", "IPA-Automatización de Procesos Inteligente con Python", "Udemy"],
-        [2022, "rf", "3G Optimization Basics", "Udemy"],
-        [2022, "rf", "Geolocation system & drive test minimization", "Mobil Networks"],
-        [2022, "rf", "HSPA Optimization", "Udemy"],
-        [2022, "rf", "LTE Drop Call - RF Optimization Nokia", "Udemy"],
-        [2023, "datos", "Comienza con Airflow", "Datamedia"],
-        [2023, "rf", "LTE Accessibility - RF Optimization Nokia", "Udemy"],
-        [2024, "datos", "QGIS Avanzado", "Udemy"],
-        [2024, "gestion", "Fundamentos de la Dirección de Proyectos Predictivos", "Project Management Institute"],
-        [2025, "gestion", "Fundamentos de la Dirección de Proyectos Ágiles", "Project Management Institute"],
-        [2026, "ia", "Python para Ciencia de Datos: Machine Learning con Python", "Datademia"],
-        [2026, "ia", "Claude Academy: Claude 101", "Anthropic"],
-        [2026, "ia", "Claude Academy: Claude Code 101", "Anthropic"],
-        [2026, "ia", "Claude Academy: Introduction to Claude Cowork", "Anthropic"]
-    ];
-    var AREAS = {
-        rf: 'RF y vendors',
-        redes: 'Redes y telecom',
-        datos: 'Datos y automatización',
-        ia: 'IA y machine learning',
-        gestion: 'Gestión y liderazgo'
-    };
-    var learn = document.getElementById('learning');
-    if (learn) buildLearning(learn);
-
-    function buildLearning(root) {
-        var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    function buildLearning(root, data) {
+        var AREAS = data.areas;
+        var COURSES = data.cursos.map(function (c) { return [c.anio, c.area, c.curso, c.institucion]; });
+        var css = '', cs = getComputedStyle(document.documentElement);
+        Object.keys(AREAS).forEach(function (k) {
+            if (!cs.getPropertyValue('--a-' + k).trim()) css += ':root{--a-' + k + ':' + ((data.colores || {})[k] || '#586679') + '}';
+            css += '.a-' + k + '{--a:var(--a-' + k + ')}';
+        });
+        var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
         var years = COURSES.map(function (c) { return c[0]; });
         var Y0 = Math.min.apply(null, years), Y1 = Math.max.apply(null, years);
         var filter = 'all', current = null;

@@ -1,0 +1,43 @@
+{
+  "_ayuda": "Un artículo por objeto, del más reciente al más antiguo. \"imagen\" puede ser local (images/...) o una URL. \"copia_local\" es opcional.",
+  "todos": "https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246/recent-activity/articles/",
+  "articulos": [
+    {
+      "titulo": "Cómo representar sectores de antenas RF con PostGIS en PostgreSQL",
+      "tema": "PostGIS",
+      "fecha": "2024-12-31",
+      "resumen": "Una función en la base de datos que dibuja la geometría de cada sector a partir de azimut y apertura.",
+      "url": "https://www.linkedin.com/pulse/c%C3%B3mo-representar-sectores-de-antenas-rf-con-postgis-en-cabrera-arias-bxc6e/",
+      "imagen": "https://media.licdn.com/dms/image/v2/D4E12AQH2DwYHUc-2hQ/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1735678223365?e=2147483647&v=beta&t=XBdkCa54-R1m6N_wfSRqxHQfNs7drd3ZyeB4O2uUI7s",
+      "imagen_respaldo": "images/home/caso-optinetdb.jpg",
+      "copia_local": null
+    },
+    {
+      "titulo": "Visualización del Best Server y celdas LTE a partir de un log de drive test",
+      "tema": "PyQGIS",
+      "fecha": "2024-12-24",
+      "resumen": "Script en Python para QGIS que colorea las muestras de PCI y su celda con el mismo color, para ver el best server de un vistazo.",
+      "url": "https://www.linkedin.com/pulse/visualizaci%C3%B3n-del-best-server-y-celdas-lte-partir-de-un-mauricio-zcije/",
+      "imagen": "images/blog/best-server.jpg",
+      "copia_local": "blog_3.html"
+    },
+    {
+      "titulo": "Carga de archivos .TAP y .SHP de drive test a QGIS",
+      "tema": "QGIS",
+      "fecha": "2022-08-08",
+      "resumen": "Importar un drive test, estilizar el RSRP por rangos y dejar el proyecto listo para reportes rápidos.",
+      "url": "https://www.linkedin.com/pulse/carga-de-archivos-tapshp-drivetes-qgis-mauricio-cabrera-arias/",
+      "imagen": "images/blog/drive-test-qgis.jpg",
+      "copia_local": "blog_2.html"
+    },
+    {
+      "titulo": "Crear sectores RF con mapa de fondo en QGIS",
+      "tema": "QGIS",
+      "fecha": "2022-08-02",
+      "resumen": "Graficar la red y sus sectores sobre imagen satelital con herramientas gratuitas.",
+      "url": "https://www.linkedin.com/pulse/crear-sectores-rf-con-mapa-de-fondo-en-qgis-mauricio-cabrera-arias/",
+      "imagen": "images/blog/sectores-qgis.jpg",
+      "copia_local": "blog_1.html"
+    }
+  ]
+}

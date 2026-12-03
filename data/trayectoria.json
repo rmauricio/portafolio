@@ -1,0 +1,170 @@
+{
+  "_ayuda": "Un cargo por objeto, del más antiguo al más reciente. Fechas como \"AAAA-MM\". Para el cargo vigente usa \"hasta\": null y \"actual\": true. \"lidera\": true marca que lideraste equipo. Si agregas una empresa nueva, dale un color en \"empresas\".",
+  "empresas": {
+    "TIGO": "#1f5fbf",
+    "VIVA": "#0f8a73",
+    "ENTEL": "#b8670e",
+    "Mercy's / Nokia": "#6b4fc2"
+  },
+  "cargos": [
+    {
+      "empresa": "TIGO",
+      "detalle": "Millicom",
+      "cargo": "Practicante de Optimización de Acceso",
+      "lugar": "Cochabamba",
+      "desde": "2011-03",
+      "hasta": "2011-09",
+      "actual": false,
+      "lidera": false,
+      "logros": [
+        "Optimización de cobertura y análisis de calidad de servicio GSM/UMTS",
+        "Recolección de datos de drive test e informes técnicos"
+      ]
+    },
+    {
+      "empresa": "Mercy's / Nokia",
+      "detalle": "Servicios para NSN",
+      "cargo": "Jefe técnico de drive test, proyecto Benchmarking",
+      "lugar": "Cochabamba, Santa Cruz, La Paz",
+      "desde": "2012-04",
+      "hasta": "2012-08",
+      "actual": false,
+      "lidera": true,
+      "logros": [
+        "Jefe técnico del equipo de drive test y post proceso para el benchmarking 2012 del eje troncal"
+      ]
+    },
+    {
+      "empresa": "Mercy's / Nokia",
+      "detalle": "Servicios para NSN",
+      "cargo": "Ingeniero de campo RF y capacitador",
+      "lugar": "Santa Cruz y Cochabamba",
+      "desde": "2012-08",
+      "hasta": "2014-01",
+      "actual": false,
+      "lidera": false,
+      "logros": [
+        "Drive test para optimización GSM, UMTS/WCDMA, HSDPA y HSDPA+ por encargo de NSN para VIVA",
+        "Capacitador: formé a nuevo personal en el uso de TEMS Investigation para recolección de datos y post proceso"
+      ]
+    },
+    {
+      "empresa": "Mercy's / Nokia",
+      "detalle": "Servicios para NSN",
+      "cargo": "RF Drive Test Team Leader nacional",
+      "lugar": "9 ciudades de Bolivia",
+      "desde": "2014-01",
+      "hasta": "2015-07",
+      "actual": false,
+      "lidera": true,
+      "logros": [
+        "Lideré el equipo nacional de drive test en Cochabamba, La Paz, Santa Cruz, Sucre, Tarija, Oruro, Potosí, Beni y Pando",
+        "Gestión de contratistas, riesgos, costos y reuniones de seguimiento del proyecto",
+        "Reportes de optimización GSM, UMTS, HSPA+ multi-carrier y LTE"
+      ]
+    },
+    {
+      "empresa": "ENTEL",
+      "detalle": "Internet rural",
+      "cargo": "Ingeniero de Acceso, red móvil e internet rural",
+      "lugar": "La Paz",
+      "desde": "2015-07",
+      "hasta": "2017-01",
+      "actual": false,
+      "lidera": true,
+      "logros": [
+        "Responsable del rollout nacional de 551 sitios GSM/UMTS/HSDPA+: planificación, integración y optimización",
+        "Estimación, presupuesto, plan de riesgos y administración de contratos con proveedores",
+        "Proyecto 88 Power Cube: 88 sistemas DC fotovoltaicos para radiobases sin red eléctrica comercial",
+        "Predicciones de cobertura en ASSET para nuevas expansiones"
+      ]
+    },
+    {
+      "empresa": "VIVA",
+      "detalle": "Nuevatel PCS",
+      "cargo": "Especialista en Análisis de Red de Acceso",
+      "lugar": "Cochabamba",
+      "desde": "2017-07",
+      "hasta": "2019-01",
+      "actual": false,
+      "lidera": false,
+      "logros": [
+        "Análisis de la red GSM/UMTS/LTE de Cochabamba y ciudades capitales",
+        "Detección de interferencias (RTWP), monitoreo de alarmas y KPIs, reclamos corporativos"
+      ]
+    },
+    {
+      "empresa": "VIVA",
+      "detalle": "Nuevatel PCS",
+      "cargo": "Modelador de Datos",
+      "lugar": "Cochabamba",
+      "desde": "2019-01",
+      "hasta": "2020-04",
+      "actual": false,
+      "lidera": true,
+      "logros": [
+        "Líder del grupo de modelado de datos y automatización para análisis de red, expansión, mercado y calidad",
+        "Reportes regulatorios y de capacidad en Tableau; auditoría de parámetros con Tableau Prep"
+      ]
+    },
+    {
+      "empresa": "VIVA",
+      "detalle": "Nuevatel PCS",
+      "cargo": "Optimizador de Red de Acceso",
+      "lugar": "Cochabamba",
+      "desde": "2020-04",
+      "hasta": "2021-03",
+      "actual": false,
+      "lidera": true,
+      "logros": [
+        "Optimización 2G/3G/LTE FDD-TDD, planes de vecinas, TAC/LAC y licencias RRC",
+        "Activación y tuning de X2 y ANR; CAPEX/OPEX del área de optimización"
+      ]
+    },
+    {
+      "empresa": "VIVA",
+      "detalle": "Nuevatel PCS",
+      "cargo": "Ingeniero de Planificación y Optimización de Acceso Radio",
+      "lugar": "Cochabamba",
+      "desde": "2021-03",
+      "hasta": "2024-12",
+      "actual": false,
+      "lidera": true,
+      "logros": [
+        "Diseño y optimización 3G/LTE FDD/TDD para Nokia, Huawei y ZTE con simulaciones en ASSET",
+        "Evaluación técnico-económica de soluciones de vendors y presupuestos CAPEX/OPEX",
+        "Ampliación de ancho de banda LTE in-house: reconocimiento por ahorro de USD 10.658"
+      ]
+    },
+    {
+      "empresa": "VIVA",
+      "detalle": "Nuevatel PCS",
+      "cargo": "Administrador de Optimización de Red",
+      "lugar": "Cochabamba",
+      "desde": "2024-12",
+      "hasta": "2025-03",
+      "actual": false,
+      "lidera": true,
+      "logros": [
+        "Lideré la optimización RAN 2G/3G/LTE: KPIs, experiencia del cliente y análisis de CAPEX/OPEX",
+        "Definí estrategias de optimización y planificación de capacidad",
+        "Coordiné drive test, incidentes críticos VIP/B2B y automatización con Python y SQL"
+      ]
+    },
+    {
+      "empresa": "TIGO",
+      "detalle": "Millicom",
+      "cargo": "Ingeniero Sénior de Calidad de Redes de Radio",
+      "lugar": "Santa Cruz",
+      "desde": "2025-03",
+      "hasta": null,
+      "actual": true,
+      "lidera": true,
+      "logros": [
+        "Análisis de rendimiento de la red LTE con foco en KPIs y experiencia del cliente",
+        "Troubleshooting y optimización RF de cobertura, capacidad y calidad",
+        "Análisis de OSS y analítica con QGIS y Python"
+      ]
+    }
+  ]
+}

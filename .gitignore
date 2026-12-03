@@ -1,0 +1,6 @@
+
+# Copia de datos de LinkedIn: nunca subirla (tiene mensajes, contactos y correo)
+linkedin-export/
+Basic_LinkedInDataExport_*
+Complete_LinkedInDataExport_*
+*LinkedInDataExport*.zip

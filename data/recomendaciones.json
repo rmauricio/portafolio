@@ -1,0 +1,21 @@
+{
+  "_ayuda": "Recomendaciones que se muestran en la portada. \"mostrar\": false las oculta sin borrarlas.",
+  "total": 19,
+  "todas": "https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246/details/recommendations/",
+  "recomendaciones": [
+    {
+      "autor": "Adalid Antezana Zapata",
+      "empresa": "",
+      "texto": "Recomiendo a Mauricio como un ingeniero en telecomunicaciones excepcional. Su profundo conocimiento en RF y su capacidad para resolver problemas complejos han sido fundamentales en nuestros proyectos.",
+      "traducido": false,
+      "mostrar": true
+    },
+    {
+      "autor": "Sisley Paola Enriquez Mendoza",
+      "empresa": "VIVA Bolivia",
+      "texto": "Su experiencia en troubleshooting y optimización RAN se refleja en las mejoras medibles que logra de forma constante en la calidad de la red. Su capacidad para analizar datos complejos, identificar ofensores e implementar soluciones ha contribuido a nuestra eficiencia operativa.",
+      "traducido": true,
+      "mostrar": true
+    }
+  ]
+}
