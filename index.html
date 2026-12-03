@@ -2,33 +2,28 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mauricio Cabrera | Líder de Ingeniería RF y Analítica de Datos</title>
-    <meta name="description" content="Mauricio Cabrera Arias: Ingeniero en Telecomunicaciones y MBA. Más de 14 años en optimización y planificación de redes móviles 2G/3G/4G/5G, analítica de datos (Python, PostgreSQL/PostGIS, QGIS, Airflow) y liderazgo de equipos técnicos.">
-    <meta name="keywords" content="Ingeniero RF, Optimización RF, Planificación de redes, LTE, 5G, Open RAN, Analista de datos, Python, QGIS, PostGIS, Apache Airflow, Power BI, Jefe de ingeniería, Bolivia">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mauricio Cabrera | Ingeniería RF y Analítica de Datos</title>
+    <meta name="description" content="Mauricio Cabrera Arias, Ingeniero en Telecomunicaciones y MBA. Más de 14 años en optimización y planificación de redes móviles 2G/3G/4G/5G, analítica de datos con Python, PostgreSQL/PostGIS, QGIS y Airflow, y liderazgo de equipos técnicos.">
     <meta name="author" content="Mauricio Cabrera Arias">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#132238">
     <link rel="canonical" href="https://rmauricio.github.io/portafolio/">
 
-    <!-- Open Graph / redes sociales -->
     <meta property="og:type" content="profile">
     <meta property="og:locale" content="es_ES">
-    <meta property="og:title" content="Mauricio Cabrera | Líder de Ingeniería RF y Analítica de Datos">
-    <meta property="og:description" content="Optimización y planificación de redes 2G/3G/4G/5G, analítica de datos y liderazgo de equipos técnicos multi-vendor.">
+    <meta property="og:title" content="Mauricio Cabrera | Ingeniería RF y Analítica de Datos">
+    <meta property="og:description" content="Optimización y planificación de redes 2G/3G/4G/5G, plataformas de datos de red y liderazgo de equipos técnicos multi-vendor.">
     <meta property="og:url" content="https://rmauricio.github.io/portafolio/">
     <meta property="og:image" content="https://rmauricio.github.io/portafolio/images/profile.jpg">
     <meta name="twitter:card" content="summary">
 
-    <!-- Fuentes e iconos -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="home.css">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23132238'/><path d='M16 17 7 7a13 13 0 0 1 18 0z' fill='%231f5fbf'/><path d='M16 17l9-10' stroke='%23fff' stroke-width='2'/><circle cx='16' cy='17' r='3' fill='%23fff'/><path d='M16 20v7' stroke='%23fff' stroke-width='2'/></svg>">
 
-    <!-- Datos estructurados para buscadores -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -38,9 +33,10 @@
       "jobTitle": "Ingeniero Sénior de Calidad de Redes de Radio",
       "worksFor": { "@type": "Organization", "name": "TIGO (Millicom)" },
       "alumniOf": [
-        { "@type": "CollegeOrUniversity", "name": "Universidad Católica Boliviana" },
+        { "@type": "CollegeOrUniversity", "name": "Universidad Católica Boliviana San Pablo" },
         { "@type": "EducationalOrganization", "name": "Escuela Europea de Negocios" }
       ],
+      "knowsLanguage": ["es", "en"],
       "knowsAbout": ["Optimización RF", "Planificación de redes móviles", "LTE", "5G", "Open RAN", "Python", "PostgreSQL", "PostGIS", "QGIS", "Apache Airflow", "Power BI", "Gestión de proyectos", "Scrum"],
       "url": "https://rmauricio.github.io/portafolio/",
       "image": "https://rmauricio.github.io/portafolio/images/profile.jpg",
@@ -52,427 +48,265 @@
     }
     </script>
 </head>
-<body class="home">
+<body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
 
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-    <!-- Navegación -->
-    <nav class="navbar" id="navbar" aria-label="Principal">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <i class="fas fa-satellite-dish" aria-hidden="true"></i> MCabrera<span>.RF</span>
+    <header class="topbar">
+        <nav class="wrap" aria-label="Principal" style="position:relative">
+            <a class="brand" href="#inicio">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 13 4.5 5a10.5 10.5 0 0 1 15 0z" fill="currentColor" opacity=".25"/><path d="M12 13 4.5 5M12 13l7.5-8M12 13v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="2.2" fill="currentColor"/></svg>
+                Mauricio Cabrera
             </a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link active" aria-current="page">Inicio</a></li>
-                <li><a href="about.html" class="nav-link">Trayectoria</a></li>
-                <li><a href="skills.html" class="nav-link">Competencias</a></li>
-                <li><a href="projects.html" class="nav-link">Proyectos</a></li>
-                <li><a href="blog.html" class="nav-link">Blog Técnico</a></li>
-                <li><a href="#contacto" class="nav-link nav-cta">Contacto</a></li>
+            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menú</button>
+            <ul class="menu" id="menu">
+                <li><a href="#enfoque">Enfoque</a></li>
+                <li><a href="#trayectoria">Trayectoria</a></li>
+                <li><a href="#resultados">Resultados</a></li>
+                <li><a href="#codigo">Código y blog</a></li>
+                <li><a href="#formacion">Formación</a></li>
+                <li class="menu-cta"><a href="#contacto">Contacto</a></li>
             </ul>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-                <i class="fas fa-bars" aria-hidden="true"></i>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Hero -->
-    <header class="hero" id="home">
-        <div class="hero-container">
-            <div class="hero-content">
-                <span class="hero-badge"><span class="status-dot"></span> Abierto a cargos de jefatura y liderazgo técnico</span>
-                <h1 class="hero-title">
-                    Mauricio <span class="highlight">Cabrera Arias</span>
-                </h1>
-                <p class="hero-subtitle">
-                    Líder de Ingeniería RF &middot; Optimización y Planificación 2G/3G/4G/5G &middot; Analítica de Datos
-                </p>
-                <p class="hero-description">
-                    Ingeniero en Telecomunicaciones con MBA y más de 14 años en redes móviles. Convierto datos de red en decisiones:
-                    mejoro KPIs de accesibilidad, retenibilidad y throughput, gestiono CAPEX/OPEX y contratistas, y construyo
-                    plataformas de datos (PostgreSQL/PostGIS, Airflow, QGIS) que hacen más eficiente a todo el equipo de ingeniería.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="#contacto" class="btn btn-primary">
-                        <i class="fas fa-handshake" aria-hidden="true"></i> Conversemos
-                    </a>
-                    <a href="about.html" class="btn btn-secondary">
-                        <i class="fas fa-route" aria-hidden="true"></i> Ver trayectoria
-                    </a>
-                </div>
-
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246" target="_blank" rel="noopener" class="social-link linkedin" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://github.com/rmauricio" target="_blank" rel="noopener" class="social-link github" aria-label="GitHub">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@mauriciocabrera4098" target="_blank" rel="noopener" class="social-link youtube" aria-label="YouTube">
-                        <i class="fab fa-youtube" aria-hidden="true"></i>
-                    </a>
-                    <a href="mailto:r.mauricio.cabrera@gmail.com" class="social-link email" aria-label="Correo electrónico">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-image">
-                <div class="profile-card">
-                    <img src="images/profile.jpg" alt="Fotografía de Mauricio Cabrera" class="profile-img" width="320" height="320">
-                    <div class="profile-status">
-                        <span class="status-dot"></span> Bolivia &middot; Disponible
-                    </div>
-                </div>
-            </div>
-        </div>
+        </nav>
     </header>
 
     <main id="contenido">
 
-        <!-- Cifras clave -->
-        <section class="kpi-strip" aria-label="Cifras clave">
-            <div class="container kpi-grid">
-                <div class="kpi"><strong>14+</strong><span>años en redes móviles</span></div>
-                <div class="kpi"><strong>551</strong><span>sitios en rollout nacional GSM/UMTS</span></div>
-                <div class="kpi"><strong>4</strong><span>vendors: Nokia, Huawei, Ericsson, ZTE</span></div>
-                <div class="kpi"><strong>+15%</strong><span>mejora promedio en KPIs de red</span></div>
-                <div class="kpi"><strong>USD 10,6K</strong><span>ahorro reconocido por expansión LTE in-house</span></div>
+        <section class="hero" id="inicio">
+            <div class="wrap">
+                <div class="hero-copy">
+                    <div class="who"><img src="images/profile.jpg" alt="Fotografía de Mauricio Cabrera" width="64" height="64"><span class="availability">Disponible para jefaturas de ingeniería RF y datos de red</span></div>
+                    <h1>Mauricio Cabrera Arias</h1>
+                    <p class="hero-role">Ingeniero de optimización y planificación de redes móviles 2G a 5G, con MBA y foco en datos.</p>
+                    <p class="hero-lead">
+                        Llevo más de 14 años mejorando redes de TIGO, VIVA y ENTEL con Nokia, Huawei, Ericsson y ZTE.
+                        Lidero equipos de drive test y optimización, gestiono CAPEX/OPEX y construyo mis propias herramientas
+                        de datos con PostgreSQL/PostGIS, Airflow y QGIS para que cada decisión se apoye en evidencia.
+                    </p>
+                    <div class="actions">
+                        <a class="btn btn-solid" href="#contacto">Escribirme</a>
+                        <a class="btn" href="#trayectoria">Ver trayectoria</a>
+                    </div>
+                    <div class="hero-links">
+                        <a href="https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://github.com/rmauricio" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://www.youtube.com/@mauriciocabrera4098" target="_blank" rel="noopener">YouTube</a>
+                    </div>
+                </div>
+
+                <figure class="coverage" aria-labelledby="coverageTitle">
+                    <div class="coverage-head">
+                        <strong id="coverageTitle">Drive test simulado, LTE</strong>
+                        <span class="coverage-stat" id="coverageStat" aria-live="polite"></span>
+                    </div>
+                    <canvas id="coverageMap" width="800" height="600" role="img" aria-label="Mapa simulado con sitios de tres sectores y una ruta de drive test coloreada según el nivel de RSRP"></canvas>
+                    <div class="coverage-foot">
+                        <ul class="legend" aria-label="Leyenda de RSRP">
+                            <li><i style="background:var(--rsrp-1)"></i>&ge; -85</li>
+                            <li><i style="background:var(--rsrp-2)"></i>-95</li>
+                            <li><i style="background:var(--rsrp-3)"></i>-105</li>
+                            <li><i style="background:var(--rsrp-4)"></i>-115</li>
+                            <li><i style="background:var(--rsrp-5)"></i>&lt; -115 dBm</li>
+                        </ul>
+                        <div class="coverage-actions">
+                            <button class="chip" id="coverageAgain" type="button">Nueva ruta</button>
+                        </div>
+                    </div>
+                    <figcaption>
+                        Ilustración calculada en tu navegador con pérdida de trayecto 128,1 + 37,6&middot;log<sub>10</sub>(d) y patrón de antena de 65&deg;.
+                        <span id="coverageProbe"></span>
+                    </figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- Propuesta de valor para jefatura -->
-        <section class="section" id="valor">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Perfil ejecutivo</span>
-                    <h2 class="section-title">Qué aporto a un equipo de ingeniería</h2>
-                    <p class="section-subtitle">Profundidad técnica en RF, criterio de negocio y datos al servicio de la decisión</p>
+        <section class="block" id="enfoque">
+            <div class="wrap">
+                <div class="block-head">
+                    <h2>Del dato de campo a la decisión de inversión</h2>
+                    <p>Así trabajo y así organizo a un equipo de ingeniería: cada etapa alimenta a la siguiente y nada se decide sin medir.</p>
                 </div>
-
-                <div class="value-grid">
-                    <article class="value-card">
-                        <div class="value-icon"><i class="fas fa-signal" aria-hidden="true"></i></div>
-                        <h3>Calidad de red medible</h3>
-                        <p>Optimización end-to-end 2G/3G/LTE FDD-TDD y preparación 5G/Open RAN. Ajuste paramétrico, troubleshooting de accesibilidad y retenibilidad, y atención de clientes VIP/B2B.</p>
-                    </article>
-                    <article class="value-card">
-                        <div class="value-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
-                        <h3>Datos y automatización</h3>
-                        <p>Diseño plataformas propias: base de datos RF en PostgreSQL/PostGIS, pipelines ETL en Apache Airflow sobre Rocky Linux, plugins de QGIS y tableros en Power BI, Tableau y Superset.</p>
-                    </article>
-                    <article class="value-card">
-                        <div class="value-icon"><i class="fas fa-diagram-project" aria-hidden="true"></i></div>
-                        <h3>Gestión de proyectos y presupuesto</h3>
-                        <p>Presupuestos CAPEX/OPEX de optimización, evaluación técnico-económica de vendors, rollout de 551 sitios y gestión de contratistas, con prácticas PMI (predictivo y ágil) y Scrum.</p>
-                    </article>
-                    <article class="value-card">
-                        <div class="value-icon"><i class="fas fa-people-group" aria-hidden="true"></i></div>
-                        <h3>Liderazgo de equipos</h3>
-                        <p>Lideré equipos nacionales de Drive Test en 9 ciudades y el grupo de modelado de datos en VIVA, formé ingenieros en TEMS y fui expositor invitado en UPB y UMSS. Coordino Core, O&amp;M y vendors para cerrar incidentes con causa raíz.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Trayectoria resumida -->
-        <section class="section section-light" id="trayectoria">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Trayectoria</span>
-                    <h2 class="section-title">Crecimiento en operadores y vendors líderes</h2>
-                    <p class="section-subtitle">De ingeniero de campo a responsable de calidad de red a nivel nacional</p>
-                </div>
-
-                <ol class="career">
-                    <li class="career-item current">
-                        <div class="career-when">2025 &ndash; Actual</div>
-                        <div class="career-body">
-                            <h3>Ingeniero Sénior de Calidad de Redes de Radio</h3>
-                            <p class="career-org">TIGO (Millicom) &middot; Santa Cruz</p>
-                            <p>Responsable del análisis de rendimiento de la red LTE con foco en KPIs y experiencia del cliente: troubleshooting RF de cobertura, capacidad y calidad, análisis de OSS y analítica con QGIS y Python.</p>
-                        </div>
+                <ol class="flow">
+                    <li>
+                        <span class="flow-step">1. Campo</span>
+                        <h3>Medir</h3>
+                        <p>Drive test y benchmarking con criterios de calidad de datos y contratistas bien gestionados.</p>
+                        <ul class="tools"><li>TEMS</li><li>Nemo</li><li>Pilot Pioneer</li><li>Actix</li></ul>
                     </li>
-                    <li class="career-item">
-                        <div class="career-when">Dic 2024 &ndash; Mar 2025</div>
-                        <div class="career-body">
-                            <h3>Administrador de Optimización de Red</h3>
-                            <p class="career-org">VIVA (Nuevatel PCS) &middot; Nokia, Huawei, ZTE</p>
-                            <p>Lideré la optimización RAN 2G/3G/LTE: estrategia de optimización y capacidad, coordinación de Drive Test, análisis de CAPEX/OPEX, incidentes críticos VIP/B2B y automatización con Python, SQL y tableros.</p>
-                        </div>
+                    <li>
+                        <span class="flow-step">2. Red</span>
+                        <h3>Entender</h3>
+                        <p>KPIs, contadores, CM data y alarmas multi-vendor para encontrar la causa raíz, no el síntoma.</p>
+                        <ul class="tools"><li>Ericsson ENM</li><li>Nokia NetAct</li><li>Huawei U2020</li><li>ZTE U31</li><li>MML</li></ul>
                     </li>
-                    <li class="career-item">
-                        <div class="career-when">2017 &ndash; 2024</div>
-                        <div class="career-body">
-                            <h3>De analista a ingeniero de Planificación y Optimización RF</h3>
-                            <p class="career-org">VIVA (Nuevatel PCS)</p>
-                            <p>Especialista en análisis de red de acceso, modelador de datos y líder del grupo de modelado y automatización, optimizador de red de acceso e ingeniero de planificación y optimización 3G/LTE FDD-TDD, con evaluación técnico-económica de vendors y presupuestos CAPEX/OPEX.</p>
-                        </div>
+                    <li>
+                        <span class="flow-step">3. Datos</span>
+                        <h3>Integrar</h3>
+                        <p>Una base única de KPIs, parámetros y drive test, cargada sola cada día y lista para análisis espacial.</p>
+                        <ul class="tools"><li>Python</li><li>PostgreSQL</li><li>PostGIS</li><li>Airflow</li><li>Rocky Linux</li></ul>
                     </li>
-                    <li class="career-item">
-                        <div class="career-when">2015 &ndash; 2017</div>
-                        <div class="career-body">
-                            <h3>Ingeniero de Acceso &ndash; Internet Rural</h3>
-                            <p class="career-org">ENTEL</p>
-                            <p>Rollout de 551 sitios GSM/UMTS/HSDPA+: planificación, integración, optimización, gestión de recursos y costos del proyecto.</p>
-                        </div>
-                    </li>
-                    <li class="career-item">
-                        <div class="career-when">2012 &ndash; 2015</div>
-                        <div class="career-body">
-                            <h3>Ingeniero de Campo RF, Capacitador y Team Leader de Drive Test</h3>
-                            <p class="career-org">Mercy's / Nokia</p>
-                            <p>Liderazgo del equipo nacional de recolección de datos RF, metodologías de benchmarking y formación de nuevo personal en TEMS Investigation.</p>
-                        </div>
+                    <li>
+                        <span class="flow-step">4. Decisión</span>
+                        <h3>Actuar</h3>
+                        <p>Mapas y tableros que priorizan cambios paramétricos, sitios nuevos y presupuesto CAPEX/OPEX.</p>
+                        <ul class="tools"><li>QGIS</li><li>Power BI</li><li>Tableau</li><li>Superset</li><li>ASSET</li></ul>
                     </li>
                 </ol>
 
-                <div class="text-center">
-                    <a href="about.html" class="btn btn-outline">Ver trayectoria y formación completas <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Competencias -->
-        <section class="section section-dark" id="competencias">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow eyebrow-light">Competencias</span>
-                    <h2 class="section-title text-white">Tres disciplinas, un mismo objetivo: mejor red al menor costo</h2>
-                    <p class="section-subtitle text-white-op">Herramientas que uso en producción</p>
-                </div>
-
-                <div class="tools-grid">
-                    <div class="tools-category">
-                        <h3><i class="fas fa-tower-cell" aria-hidden="true"></i> Ingeniería RF</h3>
-                        <div class="tools-list">
-                            <span class="tool-tag">Optimización 2G/3G/4G/5G</span>
-                            <span class="tool-tag">Planificación de cobertura y capacidad</span>
-                            <span class="tool-tag">Open RAN</span>
-                            <span class="tool-tag">VoLTE</span>
-                            <span class="tool-tag">Ericsson ENM</span>
-                            <span class="tool-tag">Nokia NetAct</span>
-                            <span class="tool-tag">Huawei U2020 / MAE</span>
-                            <span class="tool-tag">ZTE U31</span>
-                            <span class="tool-tag">MML / CM data</span>
-                            <span class="tool-tag">Asset / Atoll</span>
-                            <span class="tool-tag">TEMS, Nemo, Pilot Pioneer</span>
-                        </div>
+                <div class="leadership">
+                    <div>
+                        <h3>Liderazgo de equipos</h3>
+                        <p>Dirigí el equipo nacional de drive test en 9 ciudades, el grupo de modelado de datos en VIVA y la optimización RAN como administrador.</p>
                     </div>
-                    <div class="tools-category">
-                        <h3><i class="fas fa-chart-line" aria-hidden="true"></i> Datos y GIS</h3>
-                        <div class="tools-list">
-                            <span class="tool-tag">Python (Pandas, PyQGIS)</span>
-                            <span class="tool-tag">PostgreSQL / PostGIS</span>
-                            <span class="tool-tag">SQL (DDL/DML)</span>
-                            <span class="tool-tag">Apache Airflow</span>
-                            <span class="tool-tag">Rocky Linux</span>
-                            <span class="tool-tag">QGIS y desarrollo de plugins</span>
-                            <span class="tool-tag">Power BI</span>
-                            <span class="tool-tag">Tableau</span>
-                            <span class="tool-tag">Apache Superset</span>
-                        </div>
+                    <div>
+                        <h3>Gestión y presupuesto</h3>
+                        <p>Rollout de 551 sitios, presupuestos CAPEX/OPEX, evaluación técnico-económica de vendors, con prácticas PMI y Scrum.</p>
                     </div>
-                    <div class="tools-category">
-                        <h3><i class="fas fa-briefcase" aria-hidden="true"></i> Gestión y liderazgo</h3>
-                        <div class="tools-list">
-                            <span class="tool-tag">MBA</span>
-                            <span class="tool-tag">Gestión de proyectos (PMI)</span>
-                            <span class="tool-tag">Scrum</span>
-                            <span class="tool-tag">CAPEX / OPEX</span>
-                            <span class="tool-tag">Gestión de contratistas y SLAs</span>
-                            <span class="tool-tag">Clientes VIP / B2B</span>
-                            <span class="tool-tag">Formación de equipos</span>
-                            <span class="tool-tag">Docencia universitaria</span>
-                        </div>
+                    <div>
+                        <h3>Formar y comunicar</h3>
+                        <p>Capacité ingenieros en TEMS, fui expositor invitado en UPB y UMSS y publico tutoriales técnicos.</p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="text-center">
-                    <a href="skills.html" class="btn btn-secondary">Detalle de competencias</a>
+        <section class="block" id="trayectoria">
+            <div class="wrap">
+                <div class="block-head">
+                    <h2>Trayectoria</h2>
+                    <p>Toca una barra para ver qué hice en cada cargo. Las barras rellenas marcan los cargos donde lideré personas o proyectos.</p>
+                </div>
+                <div class="gantt" id="gantt"></div>
+                <div class="gantt-note">
+                    <span><i class="lead"></i> Liderazgo de equipo o proyecto</span>
+                    <span><i class="ic"></i> Rol técnico</span>
+                </div>
+                <div class="role-detail" id="roleDetail" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="block" id="resultados">
+            <div class="wrap">
+                <div class="block-head">
+                    <h2>Resultados</h2>
+                    <p>Casos seleccionados, con el problema, lo que hice y lo que cambió.</p>
+                </div>
+                <div class="results-wrap">
+                    <table class="results">
+                        <thead>
+                            <tr><th scope="col">Caso</th><th scope="col">Qué hice</th><th scope="col">Resultado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ampliación LTE de 10 a 15 MHz in-house</strong><span>VIVA, capacidad</span></td>
+                                <td>Reparametricé los sitios con el equipo interno, sin servicios externos, y validé KPIs después del cambio.</td>
+                                <td><span class="outcome">Ahorro reconocido de USD 10.658 y +22% de throughput promedio</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rollout nacional de 551 sitios</strong><span>ENTEL, internet rural</span></td>
+                                <td>Planificación, integración y optimización GSM/UMTS/HSDPA+, con presupuesto, riesgos y contratos de proveedores.</td>
+                                <td><span class="outcome">Cobertura rural ampliada a nivel nacional</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OptiNetDB</strong><span>Plataforma propia de datos RF</span></td>
+                                <td>Base PostgreSQL/PostGIS con KPIs, parámetros Nokia/Huawei/ZTE y drive test, cargada con DAGs de Airflow.</td>
+                                <td><span class="outcome">Una sola fuente de verdad para optimización y planificación</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Retención LTE en zonas congestionadas</strong><span>Optimización paramétrica</span></td>
+                                <td>Ajuste de umbrales RSRQ e histéresis para evitar reselección prematura a 3G/GSM.</td>
+                                <td><span class="outcome">+18% de retención en LTE</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Eventos masivos</strong><span>Planificación de capacidad</span></td>
+                                <td>Simulación 3G/LTE, sitios temporales, balanceo de carga y ajuste de parámetros para picos de tráfico.</td>
+                                <td><span class="outcome">Soporte a más de 50 mil usuarios simultáneos</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Degradación de E-RAB setup</strong><span>Troubleshooting Nokia y Huawei</span></td>
+                                <td>Análisis de contadores de falla por MME y coordinación con Core para resolver la causa en la interfaz S1.</td>
+                                <td><span class="outcome">KPIs de accesibilidad restaurados</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="results-more"><a href="projects.html">Ver los 13 proyectos en detalle</a></p>
+            </div>
+        </section>
+
+        <section class="block" id="codigo">
+            <div class="wrap split">
+                <div>
+                    <div class="block-head">
+                        <h2>Código abierto</h2>
+                        <p>Herramientas que uso en el trabajo diario, publicadas en GitHub.</p>
+                    </div>
+                    <ul class="list">
+                        <li><a href="https://github.com/rmauricio/Plugin_Qgis_RFDataBase" target="_blank" rel="noopener"><span class="lang">Plugin QGIS</span><strong>Plugin_Qgis_RFDataBase</strong><span>Conecta QGIS a PostgreSQL para ver CM data y KPIs en el mapa.</span></a></li>
+                        <li><a href="https://github.com/rmauricio/Optinet_DB_v1" target="_blank" rel="noopener"><span class="lang">Python</span><strong>Optinet_DB_v1</strong><span>Desarrollo de la base de datos de optimización OptiNetDB.</span></a></li>
+                        <li><a href="https://github.com/rmauricio/Apache_ariflow_DAGs_DB" target="_blank" rel="noopener"><span class="lang">Airflow</span><strong>Apache_ariflow_DAGs_DB</strong><span>DAGs que cargan los datos de red a OptiNetDB.</span></a></li>
+                        <li><a href="https://github.com/rmauricio/-postgis_rf_sector_function" target="_blank" rel="noopener"><span class="lang">PL/pgSQL</span><strong>postgis_rf_sector_function</strong><span>Función PostGIS que dibuja sectores de antena.</span></a></li>
+                        <li><a href="https://github.com/rmauricio/Best_server_pyqgis" target="_blank" rel="noopener"><span class="lang">PyQGIS</span><strong>Best_server_pyqgis</strong><span>Automatiza el gráfico de best server de drive test y celdas.</span></a></li>
+                        <li><a href="https://www.youtube.com/watch?v=yLlwaKMPIcs" target="_blank" rel="noopener"><span class="lang">Video</span><strong>Demo de OptiNetDB</strong><span>Recorrido por la base de datos RF en YouTube.</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="block-head">
+                        <h2>Blog técnico</h2>
+                        <p>Tutoriales de RF, GIS y automatización, también publicados en LinkedIn.</p>
+                    </div>
+                    <ul class="list">
+                        <li><a href="blog_3.html"><span class="lang">PyQGIS</span><strong>Best server y celdas LTE desde un log de drive test</strong><span>Colores automáticos por PCI con Python y QGIS.</span></a></li>
+                        <li><a href="blog_2.html"><span class="lang">QGIS</span><strong>Carga de archivos .TAP y .SHP de drive test</strong><span>Niveles de RSRP y estilos reutilizables.</span></a></li>
+                        <li><a href="blog_1.html"><span class="lang">QGIS</span><strong>Sectores RF con mapa de fondo</strong><span>Representar antenas con herramientas open source.</span></a></li>
+                        <li><a href="https://www.linkedin.com/pulse/c%25C3%25B3mo-representar-sectores-de-antenas-rf-con-postgis-en-cabrera-arias-bxc6e/" target="_blank" rel="noopener"><span class="lang">PostGIS</span><strong>Sectores de antenas RF con PostGIS</strong><span>Geometrías de sector directamente en PostgreSQL.</span></a></li>
+                    </ul>
+                    <p class="results-more"><a href="blog.html">Ir al blog</a></p>
                 </div>
             </div>
         </section>
 
-        <!-- Proyectos destacados -->
-        <section class="section" id="projects">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Casos</span>
-                    <h2 class="section-title">Proyectos con impacto</h2>
-                    <p class="section-subtitle">Resultados en red, en datos y en eficiencia operativa</p>
+        <section class="block" id="formacion">
+            <div class="wrap">
+                <div class="block-head">
+                    <h2>Formación</h2>
+                    <p>Además de decenas de cursos técnicos de Mobil Networks, Huawei, Qualcomm, Platzi y Udemy.</p>
                 </div>
-
-                <div class="case-grid">
-                    <article class="case-card featured">
-                        <div class="case-head"><i class="fas fa-database" aria-hidden="true"></i><span>Plataforma de datos</span></div>
-                        <h3>OptiNetDB: base única de datos RF</h3>
-                        <p>Plataforma propia que centraliza KPIs, parámetros multi-vendor (Nokia, Huawei, ZTE), simulaciones de cobertura y Drive Test. Carga automatizada con DAGs de Airflow, análisis espacial con PostGIS y tableros en Superset.</p>
-                        <ul class="case-tags"><li>PostgreSQL</li><li>PostGIS</li><li>Airflow</li><li>Python</li><li>Superset</li></ul>
-                        <div class="case-links">
-                            <a href="https://github.com/rmauricio/Optinet_DB_v1" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Código</a>
-                            <a href="https://github.com/rmauricio/Apache_ariflow_DAGs_DB" target="_blank" rel="noopener"><i class="fas fa-wind" aria-hidden="true"></i> DAGs de Airflow</a>
-                            <a href="https://www.youtube.com/watch?v=yLlwaKMPIcs" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> Video demo</a>
-                        </div>
-                    </article>
-
-                    <article class="case-card featured">
-                        <div class="case-head"><i class="fas fa-map-location-dot" aria-hidden="true"></i><span>Herramienta QGIS</span></div>
-                        <h3>Plugin QGIS RF DataBase</h3>
-                        <p>Plugin de QGIS conectado a PostgreSQL que lleva CM data y KPIs al mapa: los ingenieros consultan celdas, sectores y desempeño sin salir del SIG. Complementado con funciones PostGIS para generar sectores RF y automatización de Best Server con PyQGIS.</p>
-                        <ul class="case-tags"><li>PyQGIS</li><li>PostgreSQL</li><li>PostGIS</li><li>CM data</li></ul>
-                        <div class="case-links">
-                            <a href="https://github.com/rmauricio/Plugin_Qgis_RFDataBase" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Plugin</a>
-                            <a href="https://github.com/rmauricio/-postgis_rf_sector_function" target="_blank" rel="noopener"><i class="fas fa-draw-polygon" aria-hidden="true"></i> Sectores en PostGIS</a>
-                        </div>
-                    </article>
-
-                    <article class="case-card">
-                        <div class="case-head"><i class="fas fa-tower-broadcast" aria-hidden="true"></i><span>Rollout &middot; ENTEL</span></div>
-                        <h3>Rollout nacional de 551 sitios</h3>
-                        <p>Planificación, integración y optimización de sitios GSM/UMTS/HSDPA+ para internet rural, con gestión de presupuesto, proveedores y cumplimiento de SLAs.</p>
-                        <p class="case-result"><i class="fas fa-circle-check" aria-hidden="true"></i> Cobertura nacional ampliada</p>
-                    </article>
-
-                    <article class="case-card">
-                        <div class="case-head"><i class="fas fa-up-right-and-down-left-from-center" aria-hidden="true"></i><span>Capacidad LTE</span></div>
-                        <h3>Expansión LTE de 10 a 15 MHz in-house</h3>
-                        <p>Reparametrización de sitios LTE con equipo propio, troubleshooting y validación de KPIs post-cambio, sin depender de servicios externos.</p>
-                        <p class="case-result"><i class="fas fa-circle-check" aria-hidden="true"></i> Reconocimiento por ahorro de USD 10.658 y +22% de throughput promedio</p>
-                    </article>
-
-                    <article class="case-card">
-                        <div class="case-head"><i class="fas fa-signal" aria-hidden="true"></i><span>Optimización LTE</span></div>
-                        <h3>Retención LTE en zonas congestionadas</h3>
-                        <p>Ajuste de umbrales RSRQ e histéresis para evitar reselección prematura a 3G/GSM en zonas urbanas de alto tráfico.</p>
-                        <p class="case-result"><i class="fas fa-circle-check" aria-hidden="true"></i> +18% de retención en LTE</p>
-                    </article>
-
-                    <article class="case-card">
-                        <div class="case-head"><i class="fas fa-users" aria-hidden="true"></i><span>Planificación</span></div>
-                        <h3>Planificación de eventos masivos</h3>
-                        <p>Simulación de cobertura 3G/LTE, sitios temporales, balanceo de carga y ajuste paramétrico para picos de tráfico de voz y datos.</p>
-                        <p class="case-result"><i class="fas fa-circle-check" aria-hidden="true"></i> Soporte a más de 50 mil usuarios simultáneos</p>
-                    </article>
-                </div>
-
-                <div class="text-center">
-                    <a href="projects.html" class="btn btn-primary">Ver los 13 proyectos</a>
-                </div>
+                <ul class="edu">
+                    <li><span class="yr">2020</span><div><strong>MBA, Dirección y Administración de Empresas</strong><span>Escuela Europea de Negocios. Titulado por excelencia académica</span></div></li>
+                    <li><span class="yr">2014</span><div><strong>Licenciatura en Ingeniería de Telecomunicaciones</strong><span>Universidad Católica Boliviana. Proyecto de grado en optimización 3G con nota distinguida</span></div></li>
+                    <li><span class="yr">2025</span><div><strong>Dirección de Proyectos Ágiles y Predictivos</strong><span>Project Management Institute, 2024 y 2025</span></div></li>
+                    <li><span class="yr">2020</span><div><strong>LTE RF Planning &amp; Optimization</strong><span>Mobil Networks</span></div></li>
+                    <li><span class="yr">2021</span><div><strong>Open RAN y 5G Hardware</strong><span>Parallel Wireless y Telcoma Global</span></div></li>
+                    <li><span class="yr">2020</span><div><strong>Scrum Fundamentals Certified</strong><span>SCRUMstudy</span></div></li>
+                    <li><span class="yr">2019</span><div><strong>Big Data, Data Science y Bases de Datos</strong><span>Platzi</span></div></li>
+                    <li><span class="yr">2012</span><div><strong>CCNA</strong><span>Cisco Networking Academy</span></div></li>
+                </ul>
+                <p class="results-more">Idiomas: español nativo, inglés intermedio. <a href="about.html">Ver formación completa</a></p>
             </div>
         </section>
 
-        <!-- Blog -->
-        <section class="section section-light" id="blog-preview">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Blog técnico</span>
-                    <h2 class="section-title">Comparto lo que aprendo</h2>
-                    <p class="section-subtitle">Tutoriales de RF, GIS y automatización publicados también en LinkedIn</p>
+        <section class="contact" id="contacto">
+            <div class="wrap contact-grid">
+                <div>
+                    <h2>¿Busca a quien lidere su ingeniería RF o sus datos de red?</h2>
+                    <p>Me interesan jefaturas de optimización, planificación, calidad de red o analítica en operadores, vendors e integradores, en Bolivia o en remoto.</p>
                 </div>
-
-                <div class="blog-grid">
-                    <article class="blog-card">
-                        <div class="blog-meta"><span class="category">PyQGIS</span><time datetime="2024">2024</time></div>
-                        <h3><a href="blog_3.html">Visualización del Best Server LTE con Python y QGIS</a></h3>
-                        <p>Colores dinámicos por PCI para interpretar Drive Test y celdas en el mapa.</p>
-                        <a href="blog_3.html" class="read-more">Leer artículo <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                    </article>
-                    <article class="blog-card">
-                        <div class="blog-meta"><span class="category">Drive Test</span><time datetime="2024">2024</time></div>
-                        <h3><a href="blog_2.html">Carga y procesamiento de archivos .TAP en QGIS</a></h3>
-                        <p>Cómo importar, procesar y visualizar datos LTE-RSRP de Drive Test de forma eficiente.</p>
-                        <a href="blog_2.html" class="read-more">Leer artículo <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                    </article>
-                    <article class="blog-card">
-                        <div class="blog-meta"><span class="category">GIS</span><time datetime="2024">2024</time></div>
-                        <h3><a href="blog_1.html">Sectores RF con mapa de fondo en QGIS</a></h3>
-                        <p>Representar sectores de antena con precisión geoespacial usando herramientas open source.</p>
-                        <a href="blog_1.html" class="read-more">Leer artículo <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                    </article>
-                </div>
-
-                <div class="text-center">
-                    <a href="blog.html" class="btn btn-outline">Explorar el blog</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Formación -->
-        <section class="section" id="formacion">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Formación</span>
-                    <h2 class="section-title">Formación y certificaciones</h2>
-                </div>
-                <div class="cred-grid">
-                    <div class="cred"><i class="fas fa-graduation-cap" aria-hidden="true"></i><div><strong>MBA, Dirección y Administración de Empresas</strong><span>Escuela Europea de Negocios &middot; 2020 &middot; Titulado por excelencia académica</span></div></div>
-                    <div class="cred"><i class="fas fa-graduation-cap" aria-hidden="true"></i><div><strong>Licenciatura en Ingeniería de Telecomunicaciones</strong><span>Universidad Católica Boliviana &middot; 2014</span></div></div>
-                    <div class="cred"><i class="fas fa-certificate" aria-hidden="true"></i><div><strong>LTE RF Planning &amp; Optimization</strong><span>Mobil Networks &middot; 2020</span></div></div>
-                    <div class="cred"><i class="fas fa-certificate" aria-hidden="true"></i><div><strong>Scrum Fundamentals Certified (SFC)</strong><span>SCRUMstudy &middot; 2020</span></div></div>
-                    <div class="cred"><i class="fas fa-certificate" aria-hidden="true"></i><div><strong>Dirección de Proyectos Predictivos y Ágiles</strong><span>Project Management Institute &middot; 2024 y 2025</span></div></div>
-                    <div class="cred"><i class="fas fa-certificate" aria-hidden="true"></i><div><strong>Formulación y Gestión de Proyectos (Guía PMI)</strong><span>Universidad Católica Boliviana &middot; 2017</span></div></div>
-                    <div class="cred"><i class="fas fa-certificate" aria-hidden="true"></i><div><strong>Open RAN &amp; 5G Hardware</strong><span>Parallel Wireless / Telcoma &middot; 2021</span></div></div>
-                    <div class="cred"><i class="fas fa-certificate" aria-hidden="true"></i><div><strong>Big Data &amp; Data Science; Bases de Datos</strong><span>Platzi &middot; 2019</span></div></div>
-                    <div class="cred"><i class="fas fa-certificate" aria-hidden="true"></i><div><strong>CCNA</strong><span>Cisco Networking Academy &middot; 2012</span></div></div>
-                    <div class="cred"><i class="fas fa-language" aria-hidden="true"></i><div><strong>Idiomas</strong><span>Español nativo &middot; Inglés intermedio</span></div></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contacto -->
-        <section class="cta-section" id="contacto">
-            <div class="container">
-                <h2>¿Busca un líder para su área de ingeniería RF o de datos de red?</h2>
-                <p>Estoy abierto a jefaturas de optimización, planificación, calidad de red o analítica para operadores, vendors e integradores.</p>
-                <div class="cta-actions">
-                    <a href="mailto:r.mauricio.cabrera@gmail.com?subject=Oportunidad%20profesional" class="btn btn-light btn-large">
-                        <i class="fas fa-envelope" aria-hidden="true"></i> r.mauricio.cabrera@gmail.com
-                    </a>
-                    <a href="https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246" target="_blank" rel="noopener" class="btn btn-ghost btn-large">
-                        <i class="fab fa-linkedin-in" aria-hidden="true"></i> Escríbame en LinkedIn
-                    </a>
-                </div>
+                <ul class="contact-lines">
+                    <li><span>Correo</span><a href="mailto:r.mauricio.cabrera@gmail.com?subject=Oportunidad%20profesional">r.mauricio.cabrera@gmail.com</a></li>
+                    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246" target="_blank" rel="noopener">mauricio-cabrera-arias</a></li>
+                    <li><span>GitHub</span><a href="https://github.com/rmauricio" target="_blank" rel="noopener">github.com/rmauricio</a></li>
+                </ul>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="footer-logo">
-                        <i class="fas fa-satellite-dish" aria-hidden="true"></i> MCabrera<span>.RF</span>
-                    </a>
-                    <p>Portafolio profesional de Mauricio Cabrera: liderazgo en ingeniería RF y analítica de datos para telecomunicaciones.</p>
-                </div>
-                <div class="footer-links">
-                    <h4>Navegación</h4>
-                    <ul>
-                        <li><a href="index.html">Inicio</a></li>
-                        <li><a href="about.html">Trayectoria</a></li>
-                        <li><a href="skills.html">Competencias</a></li>
-                        <li><a href="projects.html">Proyectos</a></li>
-                        <li><a href="blog.html">Blog</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contacto</h4>
-                    <ul>
-                        <li><a href="mailto:r.mauricio.cabrera@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> r.mauricio.cabrera@gmail.com</a></li>
-                        <li><a href="https://www.linkedin.com/in/mauricio-cabrera-arias-361a4246" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
-                        <li><a href="https://github.com/rmauricio" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> github.com/rmauricio</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Mauricio Cabrera. Todos los derechos reservados.</p>
-            </div>
+        <div class="wrap">
+            <span>&copy; <span id="year">2026</span> Mauricio Cabrera Arias. Cochabamba, Bolivia.</span>
+            <span><a href="about.html">Trayectoria</a> &nbsp; <a href="skills.html">Competencias</a> &nbsp; <a href="projects.html">Proyectos</a> &nbsp; <a href="blog.html">Blog</a></span>
         </div>
     </footer>
 
-    <script src="scripts.js"></script>
+    <script src="assets/site.js"></script>
 </body>
 </html>
