@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rmauricio.github.io/portafolio/sitemap.xml

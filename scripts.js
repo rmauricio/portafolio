@@ -20,7 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (navToggle) {
         navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
+            const open = navMenu.classList.toggle('active');
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
             const icon = navToggle.querySelector('i');
             icon.classList.toggle('fa-bars');
             icon.classList.toggle('fa-times');
@@ -40,9 +41,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Smooth scroll para enlaces internos
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            const target = document.querySelector(href);
             if (target) {
+                e.preventDefault();
                 target.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
@@ -68,7 +71,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
     
     // Aplicar animación a elementos clave
-    document.querySelectorAll('.project-card, .blog-card, .stat-card, .tools-category').forEach(el => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.project-card, .blog-card, .stat-card, .tools-category, .value-card, .case-card').forEach(el => {
+        // No ocultar lo que ya está en pantalla ni animar si el usuario prefiere menos movimiento
+        if (reduceMotion || el.getBoundingClientRect().top < window.innerHeight) return;
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
         el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
@@ -79,7 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('loading' in HTMLImageElement.prototype) {
         const images = document.querySelectorAll('img[loading="lazy"]');
         images.forEach(img => {
-            img.src = img.dataset.src;
+            // Solo reemplazar si la imagen declara data-src; si no, se rompía el src original
+            if (img.dataset.src) img.src = img.dataset.src;
         });
     }
     
