@@ -353,14 +353,14 @@
         [2019, "datos", "MongoDB Basic Course", "Platzi"],
         [2019, "datos", "PostgreSQL", "Platzi"],
         [2019, "datos", "Practical course with Python", "Platzi"],
-        [2019, "datos", "Practical fundamentals of machine learning", "Platzi"],
+        [2019, "ia", "Practical fundamentals of machine learning", "Platzi"],
         [2019, "datos", "R fundamentals", "Platzi"],
         [2019, "datos", "SQL and MySQL", "Platzi"],
         [2019, "gestion", "Leaders in training", "Platzi"],
-        [2020, "datos", "Introduction to Deep Learning", "Platzi"],
-        [2020, "datos", "Introduction to Machine Learning", "Platzi"],
+        [2020, "ia", "Introduction to Deep Learning", "Platzi"],
+        [2020, "ia", "Introduction to Machine Learning", "Platzi"],
         [2020, "datos", "Linear Regression with Python", "Platzi"],
-        [2020, "datos", "Machine Learning applied with Python", "Platzi"],
+        [2020, "ia", "Machine Learning applied with Python", "Platzi"],
         [2020, "gestion", "Effective communication for teams", "Platzi"],
         [2020, "gestion", "Emotional intelligence", "Platzi"],
         [2020, "gestion", "Engineering Management", "Platzi"],
@@ -397,12 +397,17 @@
         [2023, "rf", "LTE Accessibility - RF Optimization Nokia", "Udemy"],
         [2024, "datos", "QGIS Avanzado", "Udemy"],
         [2024, "gestion", "Fundamentos de la Dirección de Proyectos Predictivos", "Project Management Institute"],
-        [2025, "gestion", "Fundamentos de la Dirección de Proyectos Ágiles", "Project Management Institute"]
+        [2025, "gestion", "Fundamentos de la Dirección de Proyectos Ágiles", "Project Management Institute"],
+        [2026, "ia", "Python para Ciencia de Datos: Machine Learning con Python", "Datademia"],
+        [2026, "ia", "Claude Academy: Claude 101", "Anthropic"],
+        [2026, "ia", "Claude Academy: Claude Code 101", "Anthropic"],
+        [2026, "ia", "Claude Academy: Introduction to Claude Cowork", "Anthropic"]
     ];
     var AREAS = {
         rf: 'RF y vendors',
         redes: 'Redes y telecom',
         datos: 'Datos y automatización',
+        ia: 'IA y machine learning',
         gestion: 'Gestión y liderazgo'
     };
     var learn = document.getElementById('learning');
@@ -459,8 +464,7 @@
             var byYear = {};
             rows.forEach(function (c) { (byYear[c[0]] = byYear[c[0]] || []).push(c); });
             if (current === null || !byYear[current]) {
-                // abre en el año con más cursos
-                current = Object.keys(byYear).sort(function (a, b) { return byYear[b].length - byYear[a].length || b - a; })[0] | 0;
+                                current = Math.max.apply(null, Object.keys(byYear).map(Number)); // abre en el año más reciente
             }
             cols.forEach(function (col) {
                 var y = +col.dataset.year, items = byYear[y] || [];
