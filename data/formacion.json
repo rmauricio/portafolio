@@ -1,0 +1,628 @@
+{
+  "_ayuda": "Un curso por objeto. \"area\" debe ser una de las claves de \"areas\". \"fuente\" indica de dónde salió el dato (cv o linkedin).",
+  "areas": {
+    "rf": "RF y vendors",
+    "redes": "Redes y telecom",
+    "datos": "Datos y automatización",
+    "ia": "IA y machine learning",
+    "gestion": "Gestión y liderazgo"
+  },
+  "colores": {
+    "rf": "#1f5fbf",
+    "redes": "#7a5bd0",
+    "datos": "#0f8a73",
+    "ia": "#c2417a",
+    "gestion": "#c0710f"
+  },
+  "cursos": [
+    {
+      "anio": 2005,
+      "area": "redes",
+      "curso": "Assembly and maintenance of computers",
+      "institucion": "Universidad Católica Boliviana",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2008,
+      "area": "redes",
+      "curso": "National Symposium on New Technologies INTEL",
+      "institucion": "Universidad Privada Boliviana",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2009,
+      "area": "redes",
+      "curso": "Grounding systems for telecommunications",
+      "institucion": "Comteco Corporation",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2009,
+      "area": "redes",
+      "curso": "Planning of 3.5G cellular networks",
+      "institucion": "Universidad Católica Boliviana",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2009,
+      "area": "redes",
+      "curso": "Satellite Systems",
+      "institucion": "Comteco Corporation",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2009,
+      "area": "redes",
+      "curso": "Technologies made in Bolivia",
+      "institucion": "Universidad Privada Boliviana",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2009,
+      "area": "redes",
+      "curso": "VoIP Basics",
+      "institucion": "Comteco Corporation",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2010,
+      "area": "redes",
+      "curso": "CCNA 1: Network Fundamentals (4.0)",
+      "institucion": "Cisco Networking Academy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2010,
+      "area": "redes",
+      "curso": "CCNA 2: Routing Protocols and concepts (4.0)",
+      "institucion": "Cisco Networking Academy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2010,
+      "area": "redes",
+      "curso": "Planning of 3G cellular networks",
+      "institucion": "Universidad Católica Boliviana",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2010,
+      "area": "redes",
+      "curso": "Structured cabling",
+      "institucion": "Universidad Católica Boliviana",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2010,
+      "area": "redes",
+      "curso": "Telecommunications power and energy systems",
+      "institucion": "Comteco Corporation",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2011,
+      "area": "redes",
+      "curso": "CCNA 3: LAN switching and Wireless (4.0)",
+      "institucion": "Cisco Networking Academy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2011,
+      "area": "redes",
+      "curso": "CCNA 4: WAN access (4.0)",
+      "institucion": "Cisco Networking Academy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2015,
+      "area": "redes",
+      "curso": "Jupiter srs System – Terminal Installation and operations training",
+      "institucion": "Hughes Satellite Solutions",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "gestion",
+      "curso": "Introduction to Project Risk Management",
+      "institucion": "PMI Bolivia",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "gestion",
+      "curso": "Practical Project Management (PMBOK-Guide)",
+      "institucion": "Universidad Católica Boliviana",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "gestion",
+      "curso": "Project management with Microsoft Project and PMBOK",
+      "institucion": "CEGOS",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "GSM/UMTS SRAN8.0 BTS Operation and Maintenance Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "Introduction to the planning and optimization of mobile telecommunications networks",
+      "institucion": "E-SocialTech Training",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "LTE air interface & signaling",
+      "institucion": "E-SocialTech Training",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "MOSFTX3000 (ATCA) Operation and Maintenance Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "Mobile SoftSwitch Fundamental Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "Nat and load balancing – What's new in the IPv6 Protocol",
+      "institucion": "Cisco Networking Academy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "UGW Routine Operation and Maintenance Training (2G/3G/4G)",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "UMG8900(IMS) Operation and Maintenance Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "redes",
+      "curso": "USN ATCA platform Operation and Maintenance Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "rf",
+      "curso": "WCDMA RAN Principle Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "rf",
+      "curso": "WCDMA RF Optimization Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2016,
+      "area": "rf",
+      "curso": "WCDMA Radio Network Design and Planning Training",
+      "institucion": "Huawei Technologies",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2017,
+      "area": "rf",
+      "curso": "LTE Fundamentals for Engineers eLearning",
+      "institucion": "Qualcomm Wireless Academy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2017,
+      "area": "rf",
+      "curso": "LTE Release 8/9 Technical Overview eLearning",
+      "institucion": "Qualcomm Wireless Academy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "Data Engineering with Python",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "Data Science",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "Database Basics",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "MongoDB Basic Course",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "PostgreSQL",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "Practical course with Python",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "ia",
+      "curso": "Practical fundamentals of machine learning",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "R fundamentals",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "datos",
+      "curso": "SQL and MySQL",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2019,
+      "area": "gestion",
+      "curso": "Leaders in training",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "ia",
+      "curso": "Introduction to Deep Learning",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "ia",
+      "curso": "Introduction to Machine Learning",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "datos",
+      "curso": "Linear Regression with Python",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "ia",
+      "curso": "Machine Learning applied with Python",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "Effective communication for teams",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "Emotional intelligence",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "Engineering Management",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "Leadership for work teams",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "Motivation for work teams",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "Oratory and public speaking",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "Project Management Basics",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "gestion",
+      "curso": "StoryTelling",
+      "institucion": "Platzi",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "rf",
+      "curso": "Huawei LTE KPI's",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "rf",
+      "curso": "Huawei LTE Optimization",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "rf",
+      "curso": "Huawei LTE Parameters",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "rf",
+      "curso": "Nokia LTE KPI's",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2020,
+      "area": "rf",
+      "curso": "Nokia Optimization",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "5G Hardware",
+      "institucion": "Telcoma Global",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "Ericsson LTE KPI & counters",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "Ericsson LTE optimization",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "Ericsson LTE parameters",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "Ericsson VoLTE optimization",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "HSDPA ADVANCED",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "HSDPA OVERVIEW",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "Integration and commissioning RBS/RNC/MSS Nokia",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "Open RAN Enabling Wireless Networks",
+      "institucion": "Parallel Wireless",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "WCDMA BASICS",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "WCDMA CAPACITY",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "WCDMA HANDOVERS",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "WCDMA RAB BEARERS",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2021,
+      "area": "rf",
+      "curso": "WCDMA SWITCH AND POWER",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2022,
+      "area": "datos",
+      "curso": "IPA-Automatización de Procesos Inteligente con Python",
+      "institucion": "Udemy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2022,
+      "area": "rf",
+      "curso": "3G Optimization Basics",
+      "institucion": "Udemy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2022,
+      "area": "rf",
+      "curso": "Geolocation system & drive test minimization",
+      "institucion": "Mobil Networks",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2022,
+      "area": "rf",
+      "curso": "HSPA Optimization",
+      "institucion": "Udemy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2022,
+      "area": "rf",
+      "curso": "LTE Drop Call - RF Optimization Nokia",
+      "institucion": "Udemy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2023,
+      "area": "datos",
+      "curso": "Comienza con Airflow",
+      "institucion": "Datamedia",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2023,
+      "area": "rf",
+      "curso": "LTE Accessibility - RF Optimization Nokia",
+      "institucion": "Udemy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2024,
+      "area": "datos",
+      "curso": "QGIS Avanzado",
+      "institucion": "Udemy",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2024,
+      "area": "gestion",
+      "curso": "Fundamentos de la Dirección de Proyectos Predictivos",
+      "institucion": "Project Management Institute",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2025,
+      "area": "gestion",
+      "curso": "Fundamentos de la Dirección de Proyectos Ágiles",
+      "institucion": "Project Management Institute",
+      "fuente": "cv"
+    },
+    {
+      "anio": 2026,
+      "area": "ia",
+      "curso": "Python para Ciencia de Datos: Machine Learning con Python",
+      "institucion": "Datademia",
+      "fuente": "linkedin"
+    },
+    {
+      "anio": 2026,
+      "area": "ia",
+      "curso": "Claude Academy: Claude 101",
+      "institucion": "Anthropic",
+      "fuente": "linkedin"
+    },
+    {
+      "anio": 2026,
+      "area": "ia",
+      "curso": "Claude Academy: Claude Code 101",
+      "institucion": "Anthropic",
+      "fuente": "linkedin"
+    },
+    {
+      "anio": 2026,
+      "area": "ia",
+      "curso": "Claude Academy: Introduction to Claude Cowork",
+      "institucion": "Anthropic",
+      "fuente": "linkedin"
+    }
+  ]
+}
